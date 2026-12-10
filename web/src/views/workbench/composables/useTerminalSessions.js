@@ -260,6 +260,10 @@ function openTerminal(terminalId) {
   sendTerminalMessage({ type: 'terminal.attach', terminalId })
 }
 
+function hideActiveTerminal() {
+  activeTerminalId.value = null
+}
+
 function revealFurnaceTui(terminalId) {
   const target =
     terminalSessions.value.find((t) => t.id === terminalId) ||
@@ -727,6 +731,7 @@ Object.assign(terminalBridge, {
   closeWs,
   bindWs,
   loadTerminals,
+  hideActiveTerminal,
   revealFurnaceTui,
 })
 

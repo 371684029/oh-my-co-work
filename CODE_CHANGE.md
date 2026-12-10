@@ -3,6 +3,7 @@
 > 文件级变更台账。每个文件的增、删、改、移动都追加一条记录。
 > 随仓库提交（不在 gitignore 中）。按日期降序，最新在最上面。
 
+2026-12-10 | M | web/src/components/GlobalChatSearch.vue, web/src/views/Workbench.vue, web/src/views/workbench/composables/{sessionLoadActions,sessionLoadListsUi,useFurnaceSync,useTerminalSessions,workbenchChatSearchUi}.js, web/test/{sessionLoadListsUi,workbenchChatSearchUi}.test.mjs | 全局聊天搜索点击打开对应会话并滚到消息；工作台路由参数变化也会选中会话
 2026-11-27 | A/M | docs/assets/screenshots/{workbench-home,workbench-overview,docs-hub}-dark.webp, README.md, scripts/capture-readme-screenshots.mjs, web/src/styles.css | README 补深色首页/工作台/文档中心截图；ACW_CAPTURE_DARK_ONLY 只拍深色；底栏渐变改深色
 2026-11-27 | M | web/src/{styles.css,main.js,composables/uiColorScheme.js,components/CommandPalette.vue,components/terminal/{TerminalView.vue,terminalPrefs.js},views/settings/Prefs.vue}, web/test/{uiColorScheme,terminalTheme}.test.mjs, docs/tech-tui-2x.md | 深色外壳与 Element Plus 控件对齐；气泡/设置/会话列表不再白字白底；终端主题保存后换色
 2026-11-27 | M | {package,server,shared,web}/package.json, package-lock.json, README.md, CHANGELOG.md, server/config/about.json, docs/{README,plan-6.14.1}.md | 合入 #184；版本 6.14.1

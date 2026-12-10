@@ -17,6 +17,19 @@ export function workbenchSessionRoute(sessionId) {
   return id ? `/workbench/${id}` : '/workbench'
 }
 
+export function isWorkbenchPath(path) {
+  const p = String(path || '')
+  return p === '/workbench' || p.startsWith('/workbench/')
+}
+
+/** Route param that should open a session. Empty when already on that session. */
+export function sessionIdToOpenFromRoute(routeSessionId, activeSessionId) {
+  const id = String(routeSessionId || '').trim()
+  if (!id) return ''
+  if (id === String(activeSessionId || '')) return ''
+  return id
+}
+
 export function shouldSaveComposerDraftOnSessionSwitch(prevId, nextId) {
   return Boolean(prevId && nextId && prevId !== nextId)
 }

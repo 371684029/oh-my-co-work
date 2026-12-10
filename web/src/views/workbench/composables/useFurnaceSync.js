@@ -6,12 +6,14 @@ import { isTerminalRunning } from '../../../composables/terminalStatus'
 import {
   loadLists,
   selectSession,
+  activeId,
   members,
   startTarget,
   startChat,
   detail,
   pendingGate,
 } from './useSessionDetail'
+import { sessionIdToOpenFromRoute } from './sessionLoadListsUi.js'
 import {
   terminalSessions,
   isFurnaceTuiContext,
@@ -181,6 +183,17 @@ export function initFurnaceSync({ route, router }) {
         })
       },
       { immediate: true },
+    ),
+  )
+  // /workbench and /workbench/:sessionId share one component, so a push does not remount.
+  // Open the session whenever the route param changes (search, command palette, back).
+  _stopWatchers.push(
+    watch(
+      () => _route.params.sessionId,
+      (sid) => {
+        const id = sessionIdToOpenFromRoute(sid, activeId.value)
+        if (id) selectSession(id)
+      },
     ),
   )
   // ?furnace=1 开炉

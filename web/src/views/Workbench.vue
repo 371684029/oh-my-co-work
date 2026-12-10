@@ -759,6 +759,12 @@ onUnmounted(() => {
   margin-bottom: 2px;
 }
 
+.bubble-sender.is-chat-search-target {
+  border-radius: 6px;
+  outline: 2px solid var(--el-color-primary);
+  outline-offset: 2px;
+}
+
 .bubble-sender.is-end {
   flex-direction: row-reverse;
   margin-left: auto;

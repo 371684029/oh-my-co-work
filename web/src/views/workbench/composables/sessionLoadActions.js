@@ -2,7 +2,7 @@
 import { nextTick } from 'vue'
 import { useFlowStore } from '../../../stores/flow.js'
 import { consumePendingChatScrollMessageId } from './chatSearchScrollPending.js'
-import { scrollChatMessageIntoView } from './workbenchChatSearchUi.js'
+import { scrollChatMessageIntoViewWhenReady } from './workbenchChatSearchUi.js'
 import {
   composerScopeKey,
   loadInputDraft,
@@ -74,10 +74,13 @@ export function createSessionLoadActions({
     await Promise.all([loadDetail(id), terminalBridge.loadTerminals?.(id)])
     const pendingMsg = consumePendingChatScrollMessageId()
     if (pendingMsg) {
+      // Search jump should land on the chat bubble, not the furnace page.
+      terminalBridge.hideActiveTerminal?.()
       await nextTick()
-      scrollChatMessageIntoView(pendingMsg)
+      await scrollChatMessageIntoViewWhenReady(pendingMsg)
+    } else {
+      terminalBridge.revealFurnaceTui?.()
     }
-    terminalBridge.revealFurnaceTui?.()
     const savedDraft = loadInputDraft(composerScopeKey(id))
     if (savedDraft) await replaceSenderText(savedDraft)
   }

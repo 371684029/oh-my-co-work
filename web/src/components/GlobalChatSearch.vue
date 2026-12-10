@@ -4,6 +4,7 @@
     placement="bottom-end"
     width="480"
     trigger="click"
+    :persistent="true"
     popper-class="chat-search-popper"
   >
     <template #reference>
@@ -29,18 +30,20 @@
         {{ workbenchSearchLoading() }}
       </div>
       <template v-else-if="hits.length">
-        <div
+        <button
           v-for="(hit, i) in hits"
           :key="hit.messageId || i"
+          type="button"
           class="chat-search-hit"
-          @click="jumpToHit(hit)"
+          @mousedown.prevent.stop="jumpToHit(hit)"
+          @click.stop="jumpToHit(hit)"
         >
           <div class="chat-search-hit-meta">
             <span class="hit-sender">{{ chatSearchHitSenderLabel(hit) }}</span>
             <span v-if="hit.sessionTitle" class="hit-session">{{ hit.sessionTitle }}</span>
           </div>
           <div class="chat-search-hit-snippet">{{ hit.snippet }}</div>
-        </div>
+        </button>
       </template>
       <div v-else class="chat-search-empty" role="status">{{ workbenchSearchEmpty() }}</div>
     </div>
@@ -52,8 +55,8 @@ import { nextTick, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AcwIcon from './icons/AcwIcon.vue'
 import { api } from '../api'
-import { activeId } from '../views/workbench/composables/useSessionDetail'
-import { workbenchSessionRoute } from '../views/workbench/composables/sessionLoadListsUi.js'
+import { activeId, detail, selectSession } from '../views/workbench/composables/useSessionDetail'
+import { isWorkbenchPath, workbenchSessionRoute } from '../views/workbench/composables/sessionLoadListsUi.js'
 import {
   workbenchSearchChatLabel,
   workbenchSearchChatAria,
@@ -66,6 +69,7 @@ import {
   canRunChatSearch,
   chatSearchHitSenderLabel,
   nextChatSearchSeq,
+  planChatSearchJump,
   shouldApplyChatSearchResponse,
   scrollChatMessageIntoView,
 } from '../views/workbench/composables/workbenchChatSearchUi.js'
@@ -78,6 +82,7 @@ const loading = ref(false)
 const hits = ref([])
 let searchTimer = null
 let searchSeq = 0
+let jumping = false
 
 function runSearch() {
   clearTimeout(searchTimer)
@@ -111,18 +116,34 @@ function openSearchPanel() {
 defineExpose({ openSearchPanel })
 
 async function jumpToHit(hit) {
-  open.value = false
-  query.value = ''
-  hits.value = []
-  const messageId = hit.messageId
-  const sessionId = hit.sessionId
-  if (!sessionId) return
-  if (messageId) setPendingChatScrollMessageId(messageId)
-  const sameSession = activeId.value === sessionId
-  await router.push(workbenchSessionRoute(sessionId))
-  if (sameSession && messageId) {
+  if (jumping) return
+  jumping = true
+  try {
+    const plan = planChatSearchJump({
+      activeSessionId: activeId.value,
+      sessionId: hit?.sessionId,
+      messageId: hit?.messageId,
+      onWorkbench: isWorkbenchPath(router.currentRoute.value.path),
+      sessionOpen: Boolean(detail.value?.session && detail.value.session.id === activeId.value),
+    })
+    open.value = false
+    query.value = ''
+    hits.value = []
+    if (plan.type === 'noop') return
+    if (plan.type === 'select') {
+      if (plan.messageId) setPendingChatScrollMessageId(plan.messageId)
+      await selectSession(plan.sessionId)
+      return
+    }
+    if (plan.messageId && plan.type === 'route') setPendingChatScrollMessageId(plan.messageId)
+    await router.push(workbenchSessionRoute(plan.sessionId))
+    if (plan.type !== 'scroll' || !plan.messageId) return
     await nextTick()
-    scrollChatMessageIntoView(messageId)
+    if (!scrollChatMessageIntoView(plan.messageId)) {
+      setPendingChatScrollMessageId(plan.messageId)
+    }
+  } finally {
+    jumping = false
   }
 }
 </script>
@@ -158,8 +179,16 @@ async function jumpToHit(hit) {
   text-align: center;
 }
 .chat-search-hit {
+  display: block;
+  width: 100%;
+  margin: 0;
   padding: 8px 10px;
+  border: none;
   border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
 }
 .chat-search-hit:hover {

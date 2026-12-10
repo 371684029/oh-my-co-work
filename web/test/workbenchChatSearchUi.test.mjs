@@ -3,9 +3,42 @@ import test from 'node:test'
 import {
   canRunChatSearch,
   nextChatSearchSeq,
+  planChatSearchJump,
   shouldApplyChatSearchResponse,
 } from '../src/views/workbench/composables/workbenchChatSearchUi.js'
 import { shouldClearActiveSessionAfterDelete, workbenchPathAfterDelete } from '../src/views/workbench/composables/sessionDeleteNavUi.js'
+
+test('chat search hit jump plan', () => {
+  assert.deepEqual(
+    planChatSearchJump({ activeSessionId: null, sessionId: 's1', messageId: 'm1', onWorkbench: true }),
+    { type: 'select', sessionId: 's1', messageId: 'm1' },
+  )
+  assert.deepEqual(
+    planChatSearchJump({
+      activeSessionId: 's1',
+      sessionId: 's1',
+      messageId: 'm1',
+      onWorkbench: true,
+      sessionOpen: false,
+    }),
+    { type: 'select', sessionId: 's1', messageId: 'm1' },
+  )
+  assert.deepEqual(
+    planChatSearchJump({ activeSessionId: 's1', sessionId: 's2', messageId: 'm2', onWorkbench: false }),
+    { type: 'route', sessionId: 's2', messageId: 'm2' },
+  )
+  assert.deepEqual(
+    planChatSearchJump({
+      activeSessionId: 's1',
+      sessionId: 's1',
+      messageId: 'm3',
+      onWorkbench: true,
+      sessionOpen: true,
+    }),
+    { type: 'scroll', sessionId: 's1', messageId: 'm3' },
+  )
+  assert.equal(planChatSearchJump({ sessionId: '  ', onWorkbench: true }).type, 'noop')
+})
 
 test('chat search seq and apply guard', () => {
   assert.equal(nextChatSearchSeq(0), 1)
