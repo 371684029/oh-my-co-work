@@ -686,7 +686,6 @@ export const strings = {
     searchPlaceholder: 'Search…',
     refresh: 'Refresh',
     pinned: 'Pinned',
-    recent: 'Recent',
     outline: 'Outline',
     goWorkbench: 'Open workbench',
     loadingFile: 'Loading document…',
@@ -762,7 +761,6 @@ export const strings = {
       hitLine: 'Line {line}',
       loading: 'Loading…',
     },
-    pinQuickTitle: 'Pin',
     badges: {
       adapt: 'Adapt',
       cloned: 'Clone',

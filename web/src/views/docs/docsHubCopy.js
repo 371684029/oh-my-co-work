@@ -42,10 +42,6 @@ export function docsHubPinnedSectionTitle() {
   return t('docs.pinned')
 }
 
-export function docsHubRecentSectionTitle() {
-  return t('docs.recent')
-}
-
 export function docsHubOutlineTitle() {
   return t('docs.outline')
 }
@@ -189,10 +185,6 @@ export function docsHubHitLineLabel(line) {
 
 export function docsHubListLoadingLabel() {
   return t('docs.list.loading')
-}
-
-export function docsHubPinQuickTitle() {
-  return t('docs.pinQuickTitle')
 }
 
 export function docsHubBadgeAdaptLabel() {
