@@ -1,4 +1,4 @@
-当前开发线：**v6.14.1**（见仓库根 `package.json`）。上一功能线 6.9.0（熔炉 ACTIVE 绑定工具）已合 main；纯包装 bat 默认不改（RCL-07）仍未做。未勾任务汇总：**[plan-backlog.md](./plan-backlog.md)**。
+当前开发线：**v6.14.1**（见仓库根 `package.json`）。绿线与未勾项只看 **[plan-backlog.md](./plan-backlog.md)**；红线看 **[plan-backlog-wont-do.md](./plan-backlog-wont-do.md)**。历史 plan 里的 `[ ]` 不是欠债。
 
 # 文档索引
 
@@ -29,7 +29,7 @@
 
 | 文档 | 用途 |
 |------|------|
-| [product-mvp.md](./product-mvp.md) | 宗旨、验收；历史封板见文内表 · **当前发布线 6.10.0**（炼化 / 熔炉 / 文档中心已交付；细节见 CHANGELOG） |
+| [product-mvp.md](./product-mvp.md) | 宗旨、验收；历史封板见文内表 · **当前发布线以根 package.json 为准（现 6.14.1）** |
 | [product-ai-case-blog.md](./product-ai-case-blog.md) | **对外案例博客**（单一事实源）：标题/简介/分类/标签/封面/场景/痛点/AI 工具/用户/覆盖范围/频率/层级/提效/规划；README 对外叙事对齐本文 |
 | [product-brand-logo.md](./product-brand-logo.md) | **Logo 含义与资产** |
 
@@ -97,8 +97,13 @@
 | [plan-6.5.0.md](./plan-6.5.0.md) | **6.5.0**：炼化改源 unified diff 与文档中心审计 |
 | [plan-6.8.0.md](./plan-6.8.0.md) | **6.8.0**：试跑失败后前往熔炉 |
 | [plan-6.9.0.md](./plan-6.9.0.md) | **6.9.0**：熔炉炼化闭环。ACTIVE 绑定当前工具；姿态为改工具 / 挂起 / 自由对话；换成员才新开 |
-| [plan-6.10.0.md](./plan-6.10.0.md) | **6.10.0**：文档与协作指引对齐（AGENTS / README 瘦身 / 版本脚注） |
-| [plan-backlog.md](./plan-backlog.md) | **产品待办栏**（跨版本未勾项索引） |
+| [plan-6.10.0.md](./plan-6.10.0.md) | **6.10.0**：文档与协作指引对齐（已交付） |
+| [plan-6.11.0.md](./plan-6.11.0.md) | **6.11.0**：炼化备份键、全局搜索、深链（已交付；文内勾选可能滞后） |
+| [plan-6.12.0.md](./plan-6.12.0.md) | **6.12.0**：patch 导出、时间线炼化、终端 toast、Cursor rules |
+| [plan-6.13.0.md](./plan-6.13.0.md) | **6.13.0**：Skill 单写进 ACTIVE |
+| [plan-6.14.1.md](./plan-6.14.1.md) | **6.14.1**：群报告标题与深色补丁；P2 余量见 backlog |
+| [plan-backlog.md](./plan-backlog.md) | **绿线**：当前产品与未勾待办 |
+| [plan-backlog-wont-do.md](./plan-backlog-wont-do.md) | **红线**：明确不做 |
 
 配套文件：[author-contact.example.json](./author-contact.example.json) — 支持与交流配置示例。
 
@@ -119,6 +124,7 @@
 
 | 版本 | 说明 |
 |------|------|
+| 6.14.1 | 红绿线收到 backlog / wont-do；入口文档版本脚注对齐 package.json。 |
 | 6.10.0 | 文档与协作指引对齐（`plan-6.10.0.md`）；README 路线图瘦身。 |
 | 1.7.0 | 产品统一更名为 `oh-my-co-work`。 |
 | 1.8.0 | **1.x 最终封板**：跳过未执行流程默认折叠，可展开查看。 |

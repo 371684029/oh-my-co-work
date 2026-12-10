@@ -70,8 +70,3 @@ export function buildUnifiedDiff(beforeText, afterText, opts = {}) {
   if (emitted >= maxLines) lines.push('… (diff truncated)')
   return lines.join('\n')
 }
-
-/** @deprecated Use buildUnifiedDiff */
-export function buildLineDiff(beforeText, afterText, maxLines = 160) {
-  return buildUnifiedDiff(beforeText, afterText, { maxLines })
-}

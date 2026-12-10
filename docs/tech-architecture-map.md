@@ -1,7 +1,7 @@
 # oh-my-co-work 架构图 / 代码结构图
 
 > 面向「第一次读这个仓库」的人：先看三张图建立骨架，再按「读码路线」钻进具体文件。
-> 本文只描述**当前代码的真实形态**（**v6.10.0 / main**），愿景与规划见 [tech-design.md](./tech-design.md)。产品待办见 [plan-backlog.md](./plan-backlog.md)。
+> 本文只描述**当前代码的真实形态**（**v6.14.1 / main**），愿景与规划见 [tech-design.md](./tech-design.md)。绿线见 [plan-backlog.md](./plan-backlog.md)，红线见 [plan-backlog-wont-do.md](./plan-backlog-wont-do.md)。
 > 所有路径均以仓库根为基准，可直接 `Ctrl+P` 搜索。
 
 ## 0. 60 秒速览
@@ -148,7 +148,7 @@ server/src/
 ├── furnace*.js           # 「熔炉」Agent 上下文 / 生命周期 / Grok 注入
 ├── backup*.js / adaptBackup.js / refine*.js / step*.js   # 备份、炼化、步骤快照与回退
 ├── docsHub.js / auditExport.js / usageStats.js / sessionTimeline.js
-└── 其余工具：fsBrowser / pathEnv / pathLock / uploads / externalNotify / notificationInbox …
+└── 其余工具：fsBrowser / pathEnv / uploads / externalNotify / notificationInbox …
 ```
 
 ### 3.2 引擎 DAG（读码顺序 = 依赖顺序）

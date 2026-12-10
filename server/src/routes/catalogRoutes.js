@@ -124,7 +124,6 @@ function respondMemberRefineHistory(req, res) {
   res.json({ memberId: m.id, memberName: m.name, history })
 }
 
-router.get('/members/:id/source-history', respondMemberRefineHistory)
 router.get('/members/:id/refine/history', respondMemberRefineHistory)
 router.get('/members/:id/refine/history/:manifestId/patch', (req, res) => {
   const m = getMember(req.params.id)

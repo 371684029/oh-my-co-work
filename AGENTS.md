@@ -1,6 +1,6 @@
 # AGENTS.md — oh-my-co-work 项目协作指引
 
-> 最后更新: 2026-11-24 · 适用于 oh-my-co-work **v6.10.0**（行为细节以 `package.json` 为准）
+> 最后更新: 2026-12-10 · 适用于 oh-my-co-work **v6.14.1**（行为细节以 `package.json` 为准）
 
 本文件面向所有在该仓库工作的贡献者和 AI Agent。阅读后再动手，能减少 80% 的格式和路径翻车。
 
@@ -15,7 +15,7 @@ oh-my-co-work 是一个**本地优先的群聊式多智能体协同工作台**�
 - 执行端支持交互式 TUI（node-pty + xterm.js）和普通 pipe 两种模式
 - 数据全部留在本机：SQLite + Markdown + 本地附件
 
-版本现状：**6.10.0**（当前 main）。**3.7** 熔炉已封板；**4.x** 文档中心 / 备份更新 / 炼化打底；**5.x** 性能、通知、打包治理（部分实机 QA 待勾）；**6.1～6.9** 全局搜索、炼化 unified diff、熔炉 Skill、**ACTIVE 绑定当前工具**（见 `docs/plan-6.9.0.md`）。未勾产品项见 **`docs/plan-backlog.md`**。开发策略：**Windows 桌面端最小可用优先**，其它平台仅阻断性修复（见根目录 README「当前开发策略」）。
+版本现状：**6.14.1**（当前 main，以 `package.json` 为准）。**3.7** 熔炉已封板；**4.x～5.x** 文档中心、炼化、通知与打包已交付；**6.1～6.14.1** 搜索、炼化 diff、熔炉 Skill、ACTIVE 绑定工具、深色壳层已合入。未勾产品项只有 **`docs/plan-backlog.md`** 里的表；明确不做见 **`docs/plan-backlog-wont-do.md`**。历史 plan 的 `[ ]` 不是欠债。开发策略：**Windows 桌面端最小可用优先**，其它平台仅阻断性修复（见根目录 README「当前开发策略」）。
 
 ---
 
@@ -212,6 +212,7 @@ start.bat
 - `docs/guide-script.md` — 脚本成员接入（BAT / PowerShell / CLI）
 - `docs/guide-demo.md` — 演示流完整操作路径
 - `docs/plan-6.9.0.md` — 6.9 熔炉炼化闭环（ACTIVE / 姿态 / 试跑信号）
-- `docs/plan-backlog.md` — **产品待办单一索引**（新任务先查再开 plan）
-- `docs/plan-6.10.0.md` — 本版文档对齐台账
+- `docs/plan-backlog.md` — **绿线**：当前产品与未勾待办（新任务先查再开 plan）
+- `docs/plan-backlog-wont-do.md` — **红线**：明确不做
+- `docs/plan-6.14.1.md` — 本版补丁台账（P2 暗色余量）
 - `docs/tech-architecture-map.md` — 新人读码第一张地图（版本脚注随 main）

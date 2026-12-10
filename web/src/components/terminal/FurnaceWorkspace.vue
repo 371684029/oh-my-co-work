@@ -88,7 +88,6 @@
         v-show="surface === 'tui'"
         ref="tuiSurfaceRef"
         :terminal="terminal"
-        :terminals="furnaceTerminals"
         :prefs="prefs"
         :session-id="sessionId"
         :active="surface === 'tui'"
@@ -143,7 +142,6 @@ import { createFurnaceAgentHotkeys } from './composables/furnaceAgentHotkeys.js'
 const { copyTurn } = createFurnaceTurnCopyActions({ writeClipboardText })
 const props = defineProps({
   terminal: { type: Object, required: true },
-  terminals: { type: Array, default: () => [] },
   connectionStatus: { type: String, default: 'open' },
   prefs: { type: Object, default: () => ({}) },
   defaultPagefill: { type: Boolean, default: true },
@@ -166,13 +164,6 @@ watch(
     activeAgent.value = inferFurnaceAgent(props.terminal)
   },
 )
-const furnaceTerminals = computed(() => {
-  const list = Array.isArray(props.terminals)
-    ? props.terminals.filter((t) => t?.id && (t.furnaceAgent || t.id === props.terminal?.id))
-    : []
-  if (props.terminal?.id && !list.some((t) => t.id === props.terminal.id)) list.push(props.terminal)
-  return list
-})
 const agentLabel = computed(() => furnaceAgentDisplayLabel(activeAgent.value))
 const tuiHistoryOpen = ref(false)
 const tuiSurfaceRef = ref(null)

@@ -3,6 +3,8 @@
 > 文件级变更台账。每个文件的增、删、改、移动都追加一条记录。
 > 随仓库提交（不在 gitignore 中）。按日期降序，最新在最上面。
 
+2026-12-10 | M | README.md | 已实现补上搜索定位、会话群聊/成员筛选；写明通知只留在本机、不外发飞书
+2026-12-10 | D/M | server/src/{pathLock.js,engine/store.js,refineDiff.js,slashCommands.js,furnaceContext.js,processRegistry.js,routes/{catalog,sessions}Routes.js}, web/src/{i18n/{zh-CN,en-US}.js,components/{GlobalChatSearch.vue,terminal/{FurnaceTuiSurface,FurnaceWorkspace}.vue},views/{Workbench.vue,workbench/composables/{chatSearchScrollPending.js,workbenchChatSearchUi.js,workbenchChromeCopy.js,sessionLoadActions.js}}}, web/test/workbenchChatSearchUi.test.mjs, docs/{plan-backlog.md,plan-backlog-wont-do.md,README.md,archive/README.md,product-mvp.md,tech-architecture-map.md}, AGENTS.md, README.md, CODE_CHANGE.md | 删无引用兼容层并收敛搜索跳转暂存；红绿线收到 backlog / wont-do，入口文档对齐 6.14.1
 2026-12-10 | M | web/src/{styles.css,i18n/{zh-CN,en-US}.js,views/workbench/components/SessionRail.vue,views/workbench/composables/{sessionDetailState,sessionDetailResetState,sessionListFilterUi,sessionListUi,sessionWorkbenchListComputeds,useSessionDetail}.js}, web/test/sessionListUi.test.mjs, scripts/capture-readme-screenshots.mjs | 会话列表在状态筛选下增加二级标签：全部、群聊、成员；截图脚本去掉 Node lint 不认的 document
 2026-12-10 | M | web/src/components/GlobalChatSearch.vue, web/src/views/Workbench.vue, web/src/views/workbench/composables/{sessionLoadActions,sessionLoadListsUi,useFurnaceSync,useTerminalSessions,workbenchChatSearchUi}.js, web/test/{sessionLoadListsUi,workbenchChatSearchUi}.test.mjs | 全局聊天搜索点击打开对应会话并滚到消息；工作台路由参数变化也会选中会话
 2026-11-27 | A/M | docs/assets/screenshots/{workbench-home,workbench-overview,docs-hub}-dark.webp, README.md, scripts/capture-readme-screenshots.mjs, web/src/styles.css | README 补深色首页/工作台/文档中心截图；ACW_CAPTURE_DARK_ONLY 只拍深色；底栏渐变改深色

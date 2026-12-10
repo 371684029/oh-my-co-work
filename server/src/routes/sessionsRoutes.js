@@ -164,7 +164,6 @@ router.get('/restore-center', (req, res) => {
       refineBackup: refine.refineBackup || lastRefine?.zipPath || null,
       refineBackupManifest: refine.refineBackupManifest || lastRefine?.manifestPath || null,
       refineEnabled: !!refine.enabled,
-      adaptEnabled: !!cfg.adapt,
       adaptBackup: lastAdapt?.zipPath || null,
       patched: refine.patched || [],
       verifyLast: refine.verifyLast || null,

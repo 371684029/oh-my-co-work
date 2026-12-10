@@ -362,12 +362,6 @@ export function resolveAdaptFurnaceRole({ stepAdapt, memberAdapt } = {}) {
   return null
 }
 
-/** 4.5 炼化：成员被勾选炼化时，返回炼化角色壳。 */
-export function resolveRefineFurnaceRole({ refine } = {}) {
-  if (refine) return FURNACE_ROLE.REFINE
-  return null
-}
-
 /**
  * 从会话情境推断熔炉角色（6.3/6.4：炼化步或炼化成员 → REFINE）。
  * @param {object} [facts] collectFurnaceSituationFacts 返回值
