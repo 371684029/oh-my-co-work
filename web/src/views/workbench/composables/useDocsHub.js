@@ -275,7 +275,6 @@ const renderedHtml = computed(() => {
 
 const docsHistory = ref(readDocsReadingHistory())
 const docsPinned = computed(() => docsHistory.value.pinned || [])
-const docsRecent = computed(() => docsHistory.value.recent || [])
 
 function refreshDocsHistory() {
   docsHistory.value = readDocsReadingHistory()
@@ -661,7 +660,6 @@ export {
   initDocsHub,
   disposeDocsHub,
   docsPinned,
-  docsRecent,
   refreshDocsHistory,
   pinCurrentDoc,
   isCurrentPinned,

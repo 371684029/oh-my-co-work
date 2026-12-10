@@ -688,7 +688,6 @@ export const strings = {
     searchPlaceholder: '全文搜索…',
     refresh: '刷新',
     pinned: '已固定',
-    recent: '最近打开',
     outline: '目录',
     goWorkbench: '去工作台开聊',
     loadingFile: '正在加载文档内容…',
@@ -764,7 +763,6 @@ export const strings = {
       hitLine: '第 {line} 行',
       loading: '加载中…',
     },
-    pinQuickTitle: '固定',
     badges: {
       adapt: '炼化',
       cloned: '克隆',

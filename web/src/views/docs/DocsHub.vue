@@ -7,7 +7,6 @@
         :sort-options="sortOptions"
         :list-loading="listLoading"
         :docs-pinned="docsPinned"
-        :docs-recent="docsRecent"
         :is-searching="isSearching"
         :search-loading="searchLoading"
         :search-results="searchResults"
@@ -19,7 +18,6 @@
         :has-docs="hasDocs"
         :exporting-all="exportingAll"
         :is-active-file="isActiveFile"
-        :is-pinned-item="isPinnedItem"
         :is-active-session="isActiveSession"
         :is-group-expanded="isGroupExpanded"
         :relative-time="relativeTime"
@@ -78,10 +76,9 @@ import {
   initDocsHub,
   disposeDocsHub,
   docsPinned,
-  docsRecent,
   refreshDocsHistory,
 } from '../workbench/composables/useDocsHub'
-import { toggleDocsPin, isDocsPinned } from './docsReadingHistory.js'
+import { toggleDocsPin } from './docsReadingHistory.js'
 import DocsHubSidebar from './DocsHubSidebar.vue'
 import DocsHubContentColumn from './DocsHubContentColumn.vue'
 import {
@@ -105,10 +102,6 @@ const router = useRouter()
 
 function goWorkbench() {
   void router.push('/workbench')
-}
-
-function isPinnedItem(item) {
-  return isDocsPinned(item.sessionId, item.name, docsPinned.value)
 }
 
 const selectedTimeRange = ref('all')

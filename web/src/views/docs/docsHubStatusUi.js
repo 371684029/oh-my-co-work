@@ -53,7 +53,7 @@ export function docsHubFileSubtitle(file) {
   return kindLabel || name || ''
 }
 
-/** 按时间视图 / 最近打开：群报告优先群聊名，其余优先会话名 */
+/** 按时间视图：群报告优先群聊名，其余优先会话名 */
 export function docsHubListItemLabel(item) {
   const kind = item?.kind
   const isAnnounce = kind === 'announce' || item?.name === 'ANNOUNCEMENT.md'

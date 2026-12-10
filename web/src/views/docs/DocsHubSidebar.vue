@@ -21,8 +21,8 @@
       </el-button>
     </div>
 
-    <div v-if="docsPinned.length || docsRecent.length" class="dh-quick-docs">
-      <div v-if="docsPinned.length" class="dh-quick-section">
+    <div v-if="docsPinned.length" class="dh-quick-docs">
+      <div class="dh-quick-section">
         <div class="dh-section-label">{{ docsHubPinnedSectionTitle() }}</div>
         <button
           v-for="item in docsPinned"
@@ -35,26 +35,6 @@
           <span class="dh-tree-label">{{ item.label || item.name }}</span>
           <span class="dh-quick-pin" :title="docsHubUnpinTitle()" @click.stop="$emit('toggle-pin', item)"
             >★</span
-          >
-        </button>
-      </div>
-      <div v-if="docsRecent.length" class="dh-quick-section">
-        <div class="dh-section-label">{{ docsHubRecentSectionTitle() }}</div>
-        <button
-          v-for="item in docsRecent.slice(0, 8)"
-          :key="`r:${item.sessionId}:${item.name}`"
-          type="button"
-          class="dh-tree-row dh-tree-row--leaf"
-          :class="{ active: isActiveFile(item.sessionId, item.name) }"
-          @click="$emit('quick-open', item)"
-        >
-          <span class="dh-tree-label">{{ item.label || item.name }}</span>
-          <span
-            v-if="!isPinnedItem(item)"
-            class="dh-quick-pin is-off"
-            :title="docsHubPinQuickTitle()"
-            @click.stop="$emit('toggle-pin', item)"
-            >☆</span
           >
         </button>
       </div>
@@ -217,9 +197,7 @@ import {
   docsHubNoGroups,
   docsHubNoSearchHitsLabel,
   docsHubNoSessionDocs,
-  docsHubPinQuickTitle,
   docsHubPinnedSectionTitle,
-  docsHubRecentSectionTitle,
   docsHubRefreshLabel,
   docsHubRefineFolderAria,
   docsHubRefineFolderLabel,
@@ -234,7 +212,6 @@ defineProps({
   sortOptions: { type: Array, default: () => [] },
   listLoading: { type: Boolean, default: false },
   docsPinned: { type: Array, default: () => [] },
-  docsRecent: { type: Array, default: () => [] },
   isSearching: { type: Boolean, default: false },
   searchLoading: { type: Boolean, default: false },
   searchResults: { type: Array, default: () => [] },
@@ -246,7 +223,6 @@ defineProps({
   hasDocs: { type: Boolean, default: false },
   exportingAll: { type: Boolean, default: false },
   isActiveFile: { type: Function, required: true },
-  isPinnedItem: { type: Function, required: true },
   isActiveSession: { type: Function, required: true },
   isGroupExpanded: { type: Function, required: true },
   relativeTime: { type: Function, required: true },
@@ -503,11 +479,6 @@ function highlightSnippet(snippet, query) {
 .dh-quick-pin {
   font-size: 12px;
   color: var(--ecw-accent, #007aff);
-}
-
-.dh-quick-pin.is-off {
-  color: var(--ecw-text-3, #86868b);
-  opacity: 0.45;
 }
 
 .dh-badge {
