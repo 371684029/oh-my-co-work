@@ -193,7 +193,7 @@ await setColorScheme(page, 'dark')
 await ready(`${baseUrl}/workbench`)
 await dismissOnboarding()
 await dismissToasts(page)
-await page.waitForFunction(() => document.documentElement.classList.contains('ecw-theme-dark'))
+await page.waitForFunction("document.documentElement.classList.contains('ecw-theme-dark')")
 saved['workbench-home-dark'] = await snap(page, 'workbench-home-dark')
 
 await openDemoSession()
