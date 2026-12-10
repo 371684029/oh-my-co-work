@@ -8,3 +8,11 @@ export function buildSessionListFilterOptions() {
     { label: t('workbench.listFilter.archived'), value: 'archived' },
   ]
 }
+
+export function buildSessionKindFilterOptions() {
+  return [
+    { label: t('workbench.listFilter.kindAll'), value: 'all' },
+    { label: t('workbench.listFilter.kindGroup'), value: 'group' },
+    { label: t('workbench.listFilter.kindMember'), value: 'member' },
+  ]
+}

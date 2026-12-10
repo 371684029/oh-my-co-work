@@ -75,6 +75,13 @@
           size="small"
           block
         />
+        <el-segmented
+          v-model="kindFilter"
+          :options="kindFilterOptions"
+          size="small"
+          block
+          :aria-label="t('workbench.listFilter.kindAria')"
+        />
       </div>
     </div>
     <div class="wb-conv-wrap" role="region" :aria-label="t('a11y.sessionList')">
@@ -179,7 +186,9 @@ import {
   startingChat,
   startChat,
   listFilter,
+  kindFilter,
   filterOptions,
+  kindFilterOptions,
   conversationItems,
   activeId,
   convMenu,
