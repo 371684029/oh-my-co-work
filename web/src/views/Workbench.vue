@@ -111,7 +111,6 @@
         <FurnaceWorkspace
           v-if="activeTerminal && furnaceTuiPagefill"
           :terminal="activeTerminal"
-          :terminals="terminalSessions"
           :connection-status="terminalConnectionStatus"
           :prefs="terminalPrefs"
           :default-pagefill="true"

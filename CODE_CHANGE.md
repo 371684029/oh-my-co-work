@@ -3,6 +3,7 @@
 > 文件级变更台账。每个文件的增、删、改、移动都追加一条记录。
 > 随仓库提交（不在 gitignore 中）。按日期降序，最新在最上面。
 
+2026-12-10 | D/M | server/src/{pathLock.js,engine/store.js,refineDiff.js,slashCommands.js,furnaceContext.js,processRegistry.js,routes/{catalog,sessions}Routes.js}, web/src/{i18n/{zh-CN,en-US}.js,components/{GlobalChatSearch.vue,terminal/{FurnaceTuiSurface,FurnaceWorkspace}.vue},views/{Workbench.vue,workbench/composables/{chatSearchScrollPending.js,workbenchChatSearchUi.js,workbenchChromeCopy.js,sessionLoadActions.js}}}, web/test/workbenchChatSearchUi.test.mjs, docs/{plan-backlog.md,plan-backlog-wont-do.md,README.md,archive/README.md,product-mvp.md,tech-architecture-map.md}, AGENTS.md, README.md, CODE_CHANGE.md | 删无引用兼容层并收敛搜索跳转暂存；红绿线收到 backlog / wont-do，入口文档对齐 6.14.1
 2026-11-27 | A/M | docs/assets/screenshots/{workbench-home,workbench-overview,docs-hub}-dark.webp, README.md, scripts/capture-readme-screenshots.mjs, web/src/styles.css | README 补深色首页/工作台/文档中心截图；ACW_CAPTURE_DARK_ONLY 只拍深色；底栏渐变改深色
 2026-11-27 | M | web/src/{styles.css,main.js,composables/uiColorScheme.js,components/CommandPalette.vue,components/terminal/{TerminalView.vue,terminalPrefs.js},views/settings/Prefs.vue}, web/test/{uiColorScheme,terminalTheme}.test.mjs, docs/tech-tui-2x.md | 深色外壳与 Element Plus 控件对齐；气泡/设置/会话列表不再白字白底；终端主题保存后换色
 2026-11-27 | M | {package,server,shared,web}/package.json, package-lock.json, README.md, CHANGELOG.md, server/config/about.json, docs/{README,plan-6.14.1}.md | 合入 #184；版本 6.14.1

@@ -4,7 +4,7 @@
 
 ## 当前开发线（活跃）
 
-- [plan-5.5.0.md](../plan-5.5.0.md) · [plan-5.6.0.md](../plan-5.6.0.md) · [plan-5.7.0.md](../plan-5.7.0.md)
+活跃任务不在历史 plan 里。看 [plan-backlog.md](../plan-backlog.md)（绿线）和 [plan-backlog-wont-do.md](../plan-backlog-wont-do.md)（红线）。版本以根 `package.json` 为准。
 
 ## 历史线（只读，勿再勾选验收）
 
@@ -16,6 +16,7 @@
 | plan-docs-4x.md | 4.x 文档中心/更新计划 |
 | plan-refine-search-4x.md | 4.5 炼化 / 4.6 模糊搜索计划（已实施核心） |
 | plan-4.7.0 / plan-4.8.0 / plan-4.9.0.md | 4.x 末段发布线 |
-| plan-5.0.0 ～ plan-5.4.0.md | 5.x 已发布版本计划（性能交互 / 全量优化 / 复制粘贴与通知 / 可追溯扩展 / 系统通知） |
+| plan-5.0.0 ～ plan-5.7.0.md | 5.x 已发布版本计划（性能、通知、打包）。NTF 实机 QA 见红线，不挡发版 |
+| plan-6.1.0 ～ plan-6.14.1.md | 6.x 已交付计划。未勾余量只以 plan-backlog 为准 |
 
 版本号单一来源：仓库根 `package.json` + `scripts/sync-docs-version.mjs` → `docs/README.md`。

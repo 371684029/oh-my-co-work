@@ -41,8 +41,6 @@ defineExpose({ scrollToBottom })
 
 defineProps({
   terminal: { type: Object, required: true },
-  /** @deprecated kept for API compat; single active xterm (PERF-B3) */
-  terminals: { type: Array, default: () => [] },
   prefs: { type: Object, default: () => ({}) },
   sessionId: { type: String, default: '' },
   active: { type: Boolean, default: false },

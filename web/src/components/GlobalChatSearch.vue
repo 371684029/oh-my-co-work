@@ -69,7 +69,7 @@ import {
   shouldApplyChatSearchResponse,
   scrollChatMessageIntoView,
 } from '../views/workbench/composables/workbenchChatSearchUi.js'
-import { setPendingChatScrollMessageId } from '../views/workbench/composables/chatSearchScrollPending.js'
+import { setPendingChatScrollMessageId } from '../views/workbench/composables/workbenchChatSearchUi.js'
 
 const router = useRouter()
 const open = ref(false)

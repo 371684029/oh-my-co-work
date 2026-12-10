@@ -317,7 +317,6 @@ export const strings = {
       openDocs: '文档中心',
       openDocsAria: '打开本会话文档中心',
       detachShort: '新窗口',
-      searchChatShort: '搜',
       searchChat: '搜索聊天',
       searchChatAria: '搜索全部会话聊天',
       searchPlaceholder: '搜索全部会话聊天（支持拼音/首字母）',

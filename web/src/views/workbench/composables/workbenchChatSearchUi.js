@@ -19,6 +19,19 @@ export function canRunChatSearch(query) {
   return Boolean(String(query || '').trim())
 }
 
+/** Pending scroll target after global chat search navigation. */
+let pendingMessageId = null
+
+export function setPendingChatScrollMessageId(id) {
+  pendingMessageId = id ? String(id) : null
+}
+
+export function consumePendingChatScrollMessageId() {
+  const id = pendingMessageId
+  pendingMessageId = null
+  return id
+}
+
 export function scrollChatMessageIntoView(messageId) {
   if (!messageId) return false
   const el = document.querySelector(`[data-msg-id="${CSS.escape(String(messageId))}"]`)

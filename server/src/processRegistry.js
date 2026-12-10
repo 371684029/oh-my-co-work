@@ -610,6 +610,3 @@ function onLoad() {
     return null
   }
 }
-
-/** @deprecated 使用 launchArchiveControlWindow */
-export const launchResourceControlWindow = launchArchiveControlWindow

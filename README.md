@@ -363,10 +363,10 @@ packages/  本地 npm run pack 输出（gitignore；正式下载见 Release）
 | 1.x～2.6 | 已封板 | 群聊引擎、PTY/TUI、终端守护者 |
 | 3.7 熔炉 | 已封板 | 桌宠、GUI/TUI、官方 Grok CLI 宿主 |
 | 4.x～5.3 | 已交付 | 文档中心、炼化、桌面包、性能与可追溯 |
-| 5.4～5.7 | 收尾中 | 系统通知代码已合，**NTF-T3/T4 实机 QA 待勾**；Windows 桌面最小可用（见上文策略） |
+| 5.4～5.7 | 已交付 | 系统通知与 Windows 打包已合；实机 QA 与性能 HUD 见红线，不挡发版 |
 | 6.1～6.9 | 已交付 | 搜索、炼化 diff、熔炉 Skill、**ACTIVE 绑定工具** |
-| **6.10.0** | **当前** | 文档与 [AGENTS.md](./AGENTS.md) 对齐；README 路线图瘦身 |
-| 后续 | 计划中 | 炼化 backlog（RFD/DEBT/RCL-07）、大文件拆分、多终端标签 |
+| **6.10～6.14.1** | **当前** | 文档对齐、炼化备份与 patch、Skill 单写、群报告标题、深色壳层 |
+| 后续 | 不挡发版 | 只做 [backlog](./docs/plan-backlog.md) 未勾的暗色余量 |
 
 ## 参与项目
 

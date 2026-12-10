@@ -295,11 +295,6 @@ export function isHotkeyScriptCommand(cmd) {
   return !!(cmd && (cmd.hotkeyScript === true || cmd.desktopHotkey === true))
 }
 
-/** @deprecated */
-export function isDesktopHotkeyCommand(cmd) {
-  return isHotkeyScriptCommand(cmd)
-}
-
 function mirrorSlashScriptWorkDir(next) {
   const w = getScriptWorkDir(next)
   if (w) {

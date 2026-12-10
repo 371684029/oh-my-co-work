@@ -50,11 +50,6 @@ export {
   missingProjectParamKeys,
 }
 
-/** @deprecated 使用 hasRequiredProjectParams(ctx, ['#1']) */
-export function hasProjectParam1(ctx) {
-  return hasRequiredProjectParams(ctx, ['#1'])
-}
-
 /** X07：闸门附言写入 lastHumanInput + #a */
 export function bindGateHumanInput(sessionId, {
   text,

@@ -318,7 +318,6 @@ export const strings = {
       openDocs: 'Docs hub',
       openDocsAria: 'Open this session in docs hub',
       detachShort: 'New win',
-      searchChatShort: 'Go',
       searchChat: 'Search chat',
       searchChatAria: 'Search messages across all sessions',
       searchPlaceholder: 'Search all sessions (pinyin / initials supported)',

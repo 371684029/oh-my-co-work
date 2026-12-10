@@ -1,7 +1,7 @@
 /** Session list/detail load and select (FE-01 extract from useSessionDetail). */
 import { nextTick } from 'vue'
 import { useFlowStore } from '../../../stores/flow.js'
-import { consumePendingChatScrollMessageId } from './chatSearchScrollPending.js'
+import { consumePendingChatScrollMessageId } from './workbenchChatSearchUi.js'
 import { scrollChatMessageIntoView } from './workbenchChatSearchUi.js'
 import {
   composerScopeKey,
