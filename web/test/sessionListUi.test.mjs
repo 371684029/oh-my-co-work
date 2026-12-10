@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
   buildConversationItems,
+  filterSessionsByKind,
   filterSessionsByListFilter,
   sortSessionsForSidebar,
   CONVERSATION_MENU,
@@ -19,6 +20,18 @@ test('filterSessionsByListFilter archived vs active', () => {
   ]
   assert.equal(filterSessionsByListFilter(sessions, 'archived').length, 1)
   assert.equal(filterSessionsByListFilter(sessions, 'active').length, 1)
+})
+
+test('filterSessionsByKind splits group chats and member chats', () => {
+  const sessions = [
+    { id: 'g', adhoc: false, status: 'active' },
+    { id: 'm', adhoc: true, status: 'archived' },
+  ]
+  assert.deepEqual(filterSessionsByKind(sessions, 'all').map((s) => s.id), ['g', 'm'])
+  assert.deepEqual(filterSessionsByKind(sessions, 'group').map((s) => s.id), ['g'])
+  assert.deepEqual(filterSessionsByKind(sessions, 'member').map((s) => s.id), ['m'])
+  const items = buildConversationItems(sessions, 'all', Date.parse('2026-01-03T00:00:00Z'), 'member')
+  assert.deepEqual(items.map((s) => s.id), ['m'])
 })
 
 test('buildConversationItems assigns group blocks', () => {

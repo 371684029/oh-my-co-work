@@ -57,6 +57,7 @@ export function resetSessionDetailState(state, { clearHashInsertLock }) {
   state.announceOpenLoading.value = false
   state.notesSaving.value = false
   state.listFilter.value = 'all'
+  state.kindFilter.value = 'all'
   state.terminalPrefs.value = defaultTerminalPrefs()
   state.furnaceSurface.value = 'tui'
 }

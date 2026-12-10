@@ -85,6 +85,8 @@ export const furnaceSurface = ref('tui')
 
 // ===== 会话列表筛选 =====
 export const listFilter = ref('all')
+/** all | group | member */
+export const kindFilter = ref('all')
 
 // ===== 前向引用桥（两段式接线用，对象身份恒定）=====
 export const deleteSessionRef = { doDelete: async () => {} }

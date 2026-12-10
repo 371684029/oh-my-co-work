@@ -87,6 +87,14 @@ export function filterSessionsByListFilter(sessions, listFilter) {
   return list.filter((s) => s.status !== 'archived')
 }
 
+/** 二级筛选：群聊（非 adhoc）/ 成员单聊（adhoc）。 */
+export function filterSessionsByKind(sessions, kindFilter) {
+  const list = Array.isArray(sessions) ? sessions : []
+  if (kindFilter === 'member') return list.filter((s) => s.adhoc)
+  if (kindFilter === 'group') return list.filter((s) => !s.adhoc)
+  return list.slice()
+}
+
 /** 群模板块在前、置顶优先、更新时间降序 */
 export function sortSessionsForSidebar(list) {
   return list.slice().sort((a, b) => {
@@ -100,8 +108,10 @@ export function sortSessionsForSidebar(list) {
   })
 }
 
-export function buildConversationItems(sessions, listFilter, nowMs = Date.now()) {
-  const filtered = sortSessionsForSidebar(filterSessionsByListFilter(sessions, listFilter))
+export function buildConversationItems(sessions, listFilter, nowMs = Date.now(), kindFilter = 'all') {
+  const filtered = sortSessionsForSidebar(
+    filterSessionsByKind(filterSessionsByListFilter(sessions, listFilter), kindFilter),
+  )
   return filtered.map((s) => {
     const outcome = archiveOutcomeOf(s)
     const parts = sessionListParts(s)

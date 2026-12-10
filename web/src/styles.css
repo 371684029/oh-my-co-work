@@ -606,6 +606,8 @@ html.acw-terminal-pagefill body {
 
 .wb-left-filter {
   display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .wb-left-filter .el-segmented {

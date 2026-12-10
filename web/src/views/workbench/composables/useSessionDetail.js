@@ -41,7 +41,7 @@ import {
   sending, gating, senderRef, composerHistIndexRef, composerDraftTimerRef,
   hashInsertLockUntilRef, bumpHashInsertLock, clearHashInsertLock,
   pendingFiles, uploading, announceLoading, announceOpenLoading, notesSaving,
-  terminalPrefs, furnaceSurface, listFilter, deleteSessionRef, gateActionsRef,
+  terminalPrefs, furnaceSurface, listFilter, kindFilter, deleteSessionRef, gateActionsRef,
 } from './sessionDetailState.js'
 
 /**
@@ -62,8 +62,8 @@ const { filteredSlashCmds, filteredAtMembers } = createSessionComposerFilterComp
   members,
 })
 
-const { filterOptions, startableMembers, conversationItems } =
-  createSessionWorkbenchListComputeds({ sessions, members, listFilter })
+const { filterOptions, kindFilterOptions, startableMembers, conversationItems } =
+  createSessionWorkbenchListComputeds({ sessions, members, listFilter, kindFilter })
 
 const {
   sessionParamsList,
@@ -248,6 +248,7 @@ export function resetSessionState() {
       announceOpenLoading,
       notesSaving,
       listFilter,
+      kindFilter,
       terminalPrefs,
       furnaceSurface,
     },
@@ -287,7 +288,7 @@ export function disposeSessionDetail() {
 export * from './sessionDetailState.js'
 
 export {
-  filteredSlashCmds, filteredAtMembers, filterOptions, startableMembers,
+  filteredSlashCmds, filteredAtMembers, filterOptions, kindFilterOptions, startableMembers,
   conversationItems, bubbleList, pendingGate, sessionParamsList, sessionGroupCard,
   sessionGroupFolder, hashItems, filteredHashItems, footerCollapsedHint, needsHuman,
   archiveOutcomeTag, announceKickoff, announceUserNotes, announceProgress,
