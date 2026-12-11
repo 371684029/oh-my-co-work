@@ -68,7 +68,7 @@
 - **像群聊一样协作**：一个工作流就是一个群聊，一个 Agent / 脚本就是一个成员。
 - **关键决定交给人**：启动、参数、审核都可以设置人工闸门；群聊同意最后一步即完成并归档。
 - **过程始终可见**：左边看会话，中间对话和执行，右边看流程与报告。
-- **终端不再跳出去**：真实 PTY 内嵌 TUI。熔炉是本机官方 `grok` / `cursor-agent` CLI 的宿主（不是自研 Chat API）：默认铺满 **TUI**，可缩小回三栏。顶栏 **Grok CLI / Cursor CLI** 各走独立 PTY，切 Tab 不杀另一路。未装 Grok 或未登录时点桌宠弹出 Grok Build 教程。
+- **终端不再跳出去**：脚本和交互式 CLI 仍走真实 PTY。熔炉是本机官方 `grok` 的对话窗（不是自研 Chat API）：打开即 `grok agent stdio`，回复进气泡。地址和密钥写在本机 `~/.grok/config.toml`。未装或未写好时，点桌宠弹出 Grok Build 教程。
 - **数据留在本机**：SQLite、Markdown 台账、附件和日志全部保存在本地。
 - **面向谁**：需要把多步脚本与 Agent 串起来、关键点必须人拍板的个人开发者和小团队。单机优先，不替代 Cursor / Grok 本体。
 - **AI 放在哪一层**：**L3 流程嵌入**为主（群聊节点 + 人工闸门）；熔炉 Grok 提供 L2 代理；不做 L4 无人值守全自治。
@@ -93,7 +93,7 @@
 
 **本机排障 + 熔炉**
 
-复现命令进终端卡 → 需要改代码时点桌宠开熔炉（Grok 或 Cursor CLI）→ 人确认补丁 → 回归脚本 → 提交。熔炉和脚本同一条群聊里插队，不用另开窗口记进度。外部 Agent 可复制成员页「炼化 Skill」指令，把 diff 与结论写回文档中心。
+复现命令进终端卡 → 需要改代码时点桌宠开熔炉（grok build）→ 人确认补丁 → 回归脚本 → 提交。熔炉和脚本同一条群聊里插队，不用另开窗口记进度。外部 Agent 可复制成员页「炼化 Skill」指令，把 diff 与结论写回文档中心。
 
 ## 2.0：真实 TUI，不是终端模拟
 
@@ -121,24 +121,23 @@
   </tr>
 </table>
 
-## 3.7：熔炉干活面（3.x 封板）
+## 熔炉：grok build 对话
 
-点右侧桌宠「开熔炉」（或点两下头像）。本机已装且已登录 Grok 时直接铺满干活面；否则弹出 **Grok Build 教程**。
+点右侧桌宠「开熔炉」（或点两下头像）。本机已装 `grok`，并且 `~/.grok/config.toml` 里写了地址和密钥（或已登录）时，直接进入 grok build 的对话；否则弹出 **Grok Build 教程**。
 
-熔炉 **没有** 自研一套 Grok HTTP 客户端：工作台用 node-pty 托管本机官方 `grok` CLI。原理见 [熔炉 Grok 客户端](./docs/tech-crucible-grok-client.md)。
+熔炉不自研 Chat API，也不再把官方 TUI 铺满页面。工作台拉起本机 `grok agent stdio`（Agent Client Protocol），回复写进气泡。见 [熔炉 ACP](./docs/plan-furnace-acp.md)。
 
 <img src="./docs/assets/screenshots/furnace-grok-guide.webp" alt="点熔炉桌宠后弹出的 Grok Build 教程" width="100%" />
 
-<img src="./docs/assets/screenshots/furnace-workspace-chat.webp" alt="熔炉铺满页面：默认 TUI 或干活面，李慕婉桌宠仍在右侧，可缩小回三栏" width="100%" />
+<img src="./docs/assets/screenshots/furnace-workspace-chat.webp" alt="熔炉铺满页面：grok build 对话，李慕婉桌宠仍在右侧，可缩小回三栏" width="100%" />
 
 - 桌宠用 [chatgpt-pets](https://github.com/xiongxianzhu/chatgpt-pets) **v2 图集**（李慕婉）：闲置 `idle` / 干活 `running` / 等人 `waiting`；戳一下播 `waving`；悬停看向指针。系统要求减少动效时停在 idle 第一帧。立绘从该 git 复制，**MIT © 2026 zhuxiongxian / chatgpt-pets 贡献者**（见 `web/src/assets/pets/LICENSE`）。
-- 3.7 当时默认 **GUI**（欢迎卡 + 可读正文）。**4.8 起**产品默认铺满 **TUI**，GUI 入口已隐藏。附件仍可落到熔炉 `inbox/`，发送时把相对路径写成一行写进同一进程。
-- 开炉写入 `data/furnace/AGENTS.md` 短合同 + 同步 **bundled Skills** 到 `.grok/skills/`（6.13 起自定义工作目录覆盖前需确认）。`session.md` 仅为占位；专业流程在 **Skills** 与 `ACTIVE.md`。不写 `~/.grok/AGENTS.md`。
-- **要改哪个工具**写在 `ACTIVE.md`「本轮要改的工具」，并写进 `AGENTS.md` 的工具提示（没关规则写入时，即使还没标成已配置 Grok 也会写）。设置里已保存且有脚本路径的成员用 **「进入熔炉改这个工具」**，不看试跑成败；弹窗里选的 Grok 或 Cursor 会记下来，打开会话时按它接活进程。顶栏可先聊别的、继续改、解除。换成员才新开进程；同一成员接着聊，进程不会自动重读，需要时告诉它再看 ACTIVE。
-- **TUI**：原 Grok / Cursor 终端。菜单和快捷键走这里。隐藏时不把 PTY 缩成几列。首次进入后切皮不拆终端。
-- **双 Agent**：顶栏切换 Grok CLI 与 Cursor CLI；熔炉聚焦时 `Ctrl/Cmd+1`、`Ctrl/Cmd+2` 有效。Cursor 命令默认为 `cursor-agent`（设置可改）。未安装时不会假装已登录。
-- **缩小到三栏**：熔炉仍在中栏；**返回群聊**只关这层皮，进程还在。
-- 设置「开熔炉默认」铺满 TUI（GUI 入口已隐藏）。Grok / Cursor CLI 顶栏 Tab 切换，互不杀进程。熔炉默认能做用户交代的任何事，系统审核与闸门更专业。
+- 图片随消息交给 grok；其它附件落到熔炉 `inbox/`，发送时写成相对路径。一场会话一个 grok 进程。
+- 开炉写入 `data/furnace/AGENTS.md` 短合同 + 同步 **bundled Skills** 到 `.grok/skills/`（自定义工作目录覆盖前需确认）。`session.md` 仅为占位；专业流程在 **Skills** 与 `ACTIVE.md`。不写 `~/.grok/AGENTS.md`。
+- **要改哪个工具**写在 `ACTIVE.md`「本轮要改的工具」，并写进 `AGENTS.md` 的工具提示。设置里已保存且有脚本路径的成员用 **「进入熔炉改这个工具」**，只进 grok，不看试跑成败。顶栏可先聊别的、继续改、解除。换成员才新开进程；同一成员接着聊，进程不会自动重读，需要时告诉它再看 ACTIVE。
+- **返回群聊**只关这层皮，grok 还在。顶栏「进程」里**关闭熔炉 / 新开熔炉**才结束这一轮。
+- 熔炉不再提供 Cursor，也不再在对话和 TUI 之间切换。脚本成员的内嵌终端仍然是 PTY。
+- 3.7 曾用对话皮托管 PTY；4.8 起曾默认铺满 TUI，并加过 Cursor CLI。这两条都已收掉。
 
 ## 4.x：协同文档中心
 
@@ -166,17 +165,17 @@
 |------|------|
 | 群聊式工作流 | 群模板、成员、会话、线性节点与实时状态 |
 | 人工闸门 | 启动确认、参数输入、同意/拒绝；最后一步为「同意并完成」 |
-| 熔炉 | 右侧桌宠；干活面默认 **TUI**；顶栏 **Grok CLI / Cursor CLI** 独立 PTY；**返回群聊只关皮**；顶栏「进程」里**关闭熔炉 / 新开熔炉**才清当前 Agent 对话；短 AGENTS + rules 文件 |
+| 熔炉 | 右侧桌宠；打开即 grok build 对话（`grok agent stdio`）；**返回群聊只关皮**；顶栏「进程」里**关闭熔炉 / 新开熔炉**才结束这一轮；短 AGENTS + rules 文件 |
 | 界面缩放 | 顶栏 `− 100% +` 控件缩放整个界面（60%～160%，记住设置） |
 | 深色外观 | 设置或命令面板切换浅色 / 深色 / 跟随系统；工作台、文档中心与终端随外观换色 |
-| 内嵌 TUI | PTY + xterm，支持输入、ANSI、resize、回放、停止、主题、粘贴确认（非阻塞，粘贴后可继续输入）、满屏与全屏；**5.3.2** 起输出按帧合并写入、隐藏 Tab 暂停绘制，减轻熔炉/Cursor CLI 长输出卡顿与黑屏；滚动缓冲跟随设置 |
+| 内嵌 TUI | 脚本与交互式 CLI：PTY + xterm，支持输入、ANSI、resize、回放、停止、主题、粘贴确认（非阻塞，粘贴后可继续输入）、满屏与全屏；输出按帧合并写入。熔炉本身走 grok 对话，不再铺 TUI |
 | 流程轨 | 当前节点、历史、克隆、跳过步骤折叠、从节点继续 |
 | 场外协助 | `@成员` 临时插队，完成后回到主流程；折叠态直接标出实际用了哪个成员 |
 | 快捷输入 | `/` 指令、`@` 协助、`#` 会话参数与节点输出 |
 | 全局搜索 | 顶栏搜索全部会话聊天；点击结果打开对应会话，并滚到那条消息 |
 | 群报告 | 自动汇总参数、节点输入输出和人工备注，落地 Markdown；在文档中心阅读与编辑 |
 | 文档中心 | 侧栏一会话一叶（群报告）；**群报告 / step 台账 / README 可编辑**；「炼化与还原」**git 式 unified diff**（`/docs?pane=refine`）；终端历史定格；全文搜索与按群导出 |
-| 炼化 | 成员勾选后**保存当下**改源（`ACW-REFINE`）+ **保存前/后同一套 diff**；**pipe 试跑**（短脚本显示退出码，常驻进程见到标题后短等即过；探针起不来立刻失败，不再把服务干等到超时）；已保存且有路径可 **进入熔炉改这个工具**（绑定写在熔炉 ACTIVE 和 AGENTS，记住所选 CLI，不看试跑成败）；熔炉 Skills 同步；还原中心一键还原；开聊闸门 **下一步**（回车带参） |
+| 炼化 | 成员勾选后**保存当下**改源（`ACW-REFINE`）+ **保存前/后同一套 diff**；**pipe 试跑**（短脚本显示退出码，常驻进程见到标题后短等即过；探针起不来立刻失败，不再把服务干等到超时）；已保存且有路径可 **进入熔炉改这个工具**（绑定写在熔炉 ACTIVE 和 AGENTS，只进 grok，不看试跑成败）；熔炉 Skills 同步；还原中心一键还原；开聊闸门 **下一步**（回车带参） |
 | 更新与备份 | 启动检查更新默认开（设置可关，只读版本号、不自动安装）；设置页提供**一键导入与一键导出**（导入备份包恢复数据，恢复前自动留快照可回退；导出为全量协同文档 ZIP）；备份/还原生产热路径全异步（integrity/checkpoint 走 worker）；关于页状态无缝联动 |
 | 会话治理 | 置顶、改名、删除（顶栏删除会从列表拿掉并清终端行）、续跑；状态下再按 **全部 / 群聊 / 成员** 筛选；群聊完成即归档；设置里释放资源、备份、配额与脱敏 |
 | 系统通知 | 分级（需要你/出错了/完成了）、点击深链直达会话/闸门；收件箱落库可回看；托盘待办菜单与暂停通知；Windows 任务栏角标/Dock 徽章；勿扰时段与前台抑制。通知留在本机，不外发到飞书等群 |
@@ -319,7 +318,8 @@ packages/  本地 npm run pack 输出（gitignore；正式下载见 Release）
 | [3.5 熔炉 GUI / TUI](./docs/tech-crucible-3.5.md) | 铺满干活面、缩小回三栏、GUI 与 TUI 同一进程 |
 | [3.7 熔炉封板](./docs/tech-crucible-3.7.md) | 3.x 最终封板：chatgpt-pets 桌宠图集、头像、GUI 附件、PTY 宿主 |
 | [熔炉 GUI 可读正文](./docs/tech-crucible-gui-plain.md) | GUI 去 TUI 框线/底栏，只留能读的字 |
-| [熔炉 Grok 客户端原理](./docs/tech-crucible-grok-client.md) | 不调 Chat API；PTY 里跑官方 grok CLI |
+| [熔炉 ACP](./docs/plan-furnace-acp.md) | 打开熔炉即 grok build 对话：`grok agent stdio`，不再铺 TUI、不再接 Cursor |
+| [熔炉 Grok 客户端原理](./docs/tech-crucible-grok-client.md) | 历史：不调 Chat API；曾在 PTY 里跑官方 grok CLI |
 
 **规范（spec-）**
 

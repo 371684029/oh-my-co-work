@@ -3,6 +3,7 @@
 > 文件级变更台账。每个文件的增、删、改、移动都追加一条记录。
 > 随仓库提交（不在 gitignore 中）。按日期降序，最新在最上面。
 
+2026-12-11 | M | README.md | 熔炉说明改为 grok build 对话（ACP）；去掉默认 TUI 与 Cursor CLI
 2026-12-11 | M | web/src/{composables/useFurnaceWorkspace.js,views/workbench/composables/useTerminalSessions.js}, server/src/acp/grokAcp.js, shared/furnaceCliState.js | 打开熔炉时丢掉已中断的 Cursor 终端记录，改拉 grok；登录提示不再指向 TUI
 2026-12-11 | M | server/src/{furnaceAcpHost,furnaceLifecycle}.js | 去掉 ACP 宿主和重开熔炉里未使用的变量，通过 lint
 2026-12-11 | M | web/src/components/terminal/{furnaceLayout.css,FurnaceWorkspace.vue,FurnaceWorkspaceHead.vue,FurnaceChatComposer.vue,FurnaceChatTurns.vue,FurnaceChatWelcome.vue,FurnaceBuddyPanel.vue} | 熔炉对话改成居中玻璃皮：透顶栏、浮起的输入条、轻气泡
