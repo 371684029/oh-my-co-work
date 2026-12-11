@@ -25,20 +25,7 @@
           @update:model-value="$emit('update:command', $event)"
         />
       </el-form-item>
-      <el-form-item :label="prefsT('grok.cursorCommand')">
-        <el-input
-          :model-value="cursorCommand"
-          placeholder="cursor-agent"
-          @update:model-value="$emit('update:cursorCommand', $event)"
-        />
-        <p class="prefs-resolved">{{ prefsT('grok.cursorHint') }}</p>
-      </el-form-item>
-      <el-form-item :label="prefsT('grok.defaultSurface')">
-        <el-radio-group :model-value="surface" @update:model-value="$emit('update:surface', $event)">
-          <el-radio value="tui">{{ prefsT('grok.surfaceTui') }}</el-radio>
-        </el-radio-group>
-        <p class="prefs-resolved">{{ prefsT('grok.surfaceHint') }}</p>
-      </el-form-item>
+      <p class="prefs-resolved">{{ prefsT('grok.acpHint') }}</p>
       <el-form-item :label="prefsT('grok.refineSourceBackup')">
         <el-switch
           :model-value="refineSourceBackup"

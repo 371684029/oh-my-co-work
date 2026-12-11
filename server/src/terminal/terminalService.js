@@ -9,7 +9,7 @@ import {
   readTerminalLogPath as readTerminalLogPathImpl,
   readTerminalLogPreview as readTerminalLogPreviewImpl,
 } from './terminalLog.js'
-import { flushOutput } from './terminalOutput.js'
+import { emitTerminal, flushOutput } from './terminalOutput.js'
 import {
   forgetSessionTerminalsInMap,
   killTerminalEntry,
@@ -30,6 +30,23 @@ export function setAdapterEventHandler(fn) {
 
 function nowIso() {
   return new Date().toISOString()
+}
+
+export function adoptAcpTerminal(fields) {
+  const entry = {
+    replay: '',
+    seq: 0,
+    cols: 120,
+    rows: 40,
+    status: 'running',
+    logName: null,
+    ...fields,
+  }
+  terminals.set(entry.id, entry)
+  emitTerminal(entry, 'terminal.opened', {
+    terminal: publicTerminal(entry, { includeReplay: true }),
+  })
+  return entry
 }
 
 export function runTerminal(params) {

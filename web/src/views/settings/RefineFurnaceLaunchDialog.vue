@@ -6,11 +6,7 @@
     destroy-on-close
   >
     <p class="rfl-hint">{{ membersT('form.refineFurnaceLaunchHint') }}</p>
-    <el-radio-group v-model="target" class="rfl-targets">
-      <el-radio value="grok">{{ membersT('form.refineFurnaceTargetGrok') }}</el-radio>
-      <el-radio value="cursor">{{ membersT('form.refineFurnaceTargetCursor') }}</el-radio>
-    </el-radio-group>
-    <p class="rfl-hint">{{ membersT('form.refineFurnaceCursorNote') }}</p>
+    <p class="rfl-hint">{{ membersT('form.refineFurnaceGrokNote') }}</p>
     <template #footer>
       <el-button @click="visible = false">{{ membersConfirmCancel() }}</el-button>
       <el-button type="primary" :loading="loading" :disabled="!memberId" @click="onPrimary">
@@ -21,14 +17,13 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import ElMessage from 'element-plus/es/components/message/index.mjs'
 import { api } from '../../api.js'
 import { membersConfirmCancel, membersT } from '../../composables/settingsMembersCopy.js'
 import {
   buildFurnaceLaunchQuery,
-  readRefineFurnaceTarget,
   saveRefineFurnaceTarget,
   storeFurnaceBindIntent,
 } from '../../composables/refineFurnaceLaunch.js'
@@ -40,21 +35,11 @@ const props = defineProps({
 
 const router = useRouter()
 const visible = defineModel({ type: Boolean, default: false })
-const target = ref('grok')
 const loading = ref(false)
-
-watch(
-  () => visible.value,
-  (open) => {
-    if (!open) return
-    const saved = readRefineFurnaceTarget()
-    target.value = saved === 'cursor' ? 'cursor' : 'grok'
-  },
-)
 
 async function onPrimary() {
   if (!props.memberId || loading.value) return
-  const agent = target.value === 'cursor' ? 'cursor' : 'grok'
+  const agent = 'grok'
   saveRefineFurnaceTarget(agent)
   loading.value = true
   try {

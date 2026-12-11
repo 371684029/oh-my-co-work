@@ -9,7 +9,8 @@ export const REFINE_FURNACE_TARGETS = ['grok', 'cursor', 'external']
 
 export function normalizeRefineFurnaceTarget(raw) {
   const t = String(raw || '').trim().toLowerCase()
-  return REFINE_FURNACE_TARGETS.includes(t) ? t : 'grok'
+  if (t === 'external') return 'external'
+  return 'grok'
 }
 
 export function readRefineFurnaceTarget() {
@@ -91,8 +92,7 @@ export function storeFurnaceBindIntent(intent) {
  */
 export function resolveFurnaceLaunchAgent({ intent, query } = {}) {
   const raw = String(intent?.agent || query?.agent || '').trim().toLowerCase()
-  if (raw === 'cursor') return 'cursor'
-  if (raw === 'grok') return 'grok'
+  if (raw === 'cursor' || raw === 'grok') return 'grok'
   return ''
 }
 

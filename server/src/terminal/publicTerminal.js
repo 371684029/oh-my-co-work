@@ -11,6 +11,7 @@ export function publicTerminal(entry, { includeReplay = false } = {}) {
     runtime: entry.runtime,
     command: entry.command || null,
     furnaceAgent: entry.furnaceAgent || null,
+    transport: entry.transport || null,
     cwd: entry.cwd,
     status: entry.status,
     pid: entry.pid,

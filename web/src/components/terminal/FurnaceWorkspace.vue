@@ -83,33 +83,6 @@
         />
       </div>
 
-      <FurnaceTuiSurface
-        v-if="tuiEverShown"
-        v-show="surface === 'tui'"
-        ref="tuiSurfaceRef"
-        :terminal="terminal"
-        :prefs="prefs"
-        :session-id="sessionId"
-        :active="surface === 'tui'"
-        :chat-turns="chatTurns"
-        :agent-label="agentLabel"
-        :history-open="tuiHistoryOpen"
-        @input="$emit('input', $event)"
-        @resize="$emit('resize', $event)"
-        @gap="$emit('gap', $event)"
-        @focus-change="onFocusChange"
-        @update:history-open="tuiHistoryOpen = $event"
-        @copy-turn="copyTurn"
-      />
-      <button
-        v-if="surface === 'tui' && isRunning"
-        type="button"
-        class="furnace-jump-latest furnace-tui-jump"
-        @click="scrollFurnaceTuiBottom"
-      >
-        {{ furnaceJumpLatestLabel() }}
-      </button>
-
       <footer class="furnace-foot">
         <span>{{ furnaceStatusBarLine(isPagefill, surface) }}</span>
         <span v-if="terminal.cwd" class="furnace-cwd" :title="terminal.cwd">{{ terminal.cwd }}</span>
@@ -126,7 +99,6 @@ import FurnaceWorkspaceHead from './FurnaceWorkspaceHead.vue'
 import FurnaceBuddyPanel from './FurnaceBuddyPanel.vue'
 import FurnaceChatThread from './FurnaceChatThread.vue'
 import FurnaceChatComposer from './FurnaceChatComposer.vue'
-import FurnaceTuiSurface from './FurnaceTuiSurface.vue'
 import { usePagefill } from '../../composables/pagefill'
 import { useFurnaceWorkspace } from '../../composables/useFurnaceWorkspace'
 import { inferFurnaceAgent } from '@acw/shared'
@@ -154,9 +126,9 @@ const logEl = ref(null)
 const chatComposerRef = ref(null)
 const fileInput = computed(() => chatComposerRef.value?.fileInput)
 const composerEl = computed(() => chatComposerRef.value?.composerEl)
-/** 4.8：默认隐藏 GUI 入口，熔炉只走双 Agent TUI */
-const guiEnabled = false
-const surface = ref(guiEnabled && props.defaultSurface === 'chat' ? 'chat' : 'tui')
+/** 开熔炉就是 grok build 的对话皮，不再铺 TUI。 */
+const guiEnabled = true
+const surface = ref('chat')
 const activeAgent = ref(inferFurnaceAgent(props.terminal))
 watch(
   () => props.terminal?.furnaceAgent ?? props.terminal?.id,
@@ -165,12 +137,6 @@ watch(
   },
 )
 const agentLabel = computed(() => furnaceAgentDisplayLabel(activeAgent.value))
-const tuiHistoryOpen = ref(false)
-const tuiSurfaceRef = ref(null)
-
-function scrollFurnaceTuiBottom() {
-  tuiSurfaceRef.value?.scrollToBottom?.()
-}
 
 const {
   isFullscreen,
@@ -178,28 +144,19 @@ const {
   focused,
   toggleFullscreen: toggleTerminalFullscreen,
   togglePagefill,
-  setFocused,
 } = usePagefill(workspaceRoot, {
   initialFocused: false,
   initialPagefill: props.defaultPagefill !== false,
-  onBeforeEscape: (_ev) => {
-    if (surface.value === 'chat' && document.activeElement?.tagName === 'TEXTAREA') {
+  onBeforeEscape: () => {
+    if (document.activeElement?.tagName === 'TEXTAREA') {
       document.activeElement.blur()
-      return true
-    }
-    if (surface.value === 'tui' && tuiHistoryOpen.value) {
-      tuiHistoryOpen.value = false
       return true
     }
     return false
   },
 })
 
-function onFocusChange(value) {
-  setFocused(value)
-}
 const {
-  tuiEverShown,
   draft,
   chatTurns,
   pendingFiles,

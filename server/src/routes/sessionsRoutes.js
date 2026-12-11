@@ -53,6 +53,7 @@ import {
   readTerminalLogPreview,
 } from '../terminal/terminalService.js'
 import { closeFurnace, reopenFurnace } from '../furnaceLifecycle.js'
+import { promptFurnaceAcp } from '../furnaceAcpHost.js'
 
 const router = Router()
 
@@ -442,6 +443,15 @@ router.post('/sessions/:id/furnace/close', (req, res) => {
     res.json(closeFurnace(req.params.id))
   } catch (e) {
     res.status(400).json({ error: e.message })
+  }
+})
+router.post('/sessions/:id/furnace/prompt', async (req, res) => {
+  try {
+    const files = Array.isArray(req.body?.files) ? req.body.files : []
+    res.json(await promptFurnaceAcp(req.params.id, { text: req.body?.text || '', files }))
+  } catch (e) {
+    const status = e.code === 'ACP_BUSY' ? 409 : e.code === 'ACP_CLOSED' ? 409 : 400
+    res.status(status).json({ error: e.message, code: e.code || 'ACP' })
   }
 })
 router.post('/sessions/:id/furnace/reopen', async (req, res) => {

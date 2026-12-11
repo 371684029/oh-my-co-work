@@ -32,11 +32,11 @@ function setup({ inRoot = true, targetTag = 'BUTTON' } = {}) {
   return { onKeyDown, selected, target }
 }
 
-test('onKeyDown switches to grok/cursor on Ctrl/Cmd+1/2', () => {
+test('onKeyDown switches to grok on Ctrl/Cmd+1 and ignores 2', () => {
   const { onKeyDown, selected, target } = setup()
   onKeyDown(fakeKeyEvent({ key: '1', metaKey: true, target }))
   onKeyDown(fakeKeyEvent({ key: '2', ctrlKey: true, target }))
-  assert.deepEqual(selected, ['grok', 'cursor'])
+  assert.deepEqual(selected, ['grok'])
 })
 
 test('onKeyDown ignores xterm targets, other keys and no-modifier', () => {
@@ -52,7 +52,7 @@ test('onKeyDown ignores xterm targets, other keys and no-modifier', () => {
 
 test('onKeyDown prevents default on handled hotkey', () => {
   const { onKeyDown, target } = setup()
-  const ev = fakeKeyEvent({ key: '2', metaKey: true, target })
+  const ev = fakeKeyEvent({ key: '1', metaKey: true, target })
   onKeyDown(ev)
   assert.equal(ev.defaultPrevented, true)
 })

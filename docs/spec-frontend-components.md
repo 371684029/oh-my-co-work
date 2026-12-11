@@ -48,8 +48,8 @@ app.use(ElementPlusX)
 | 壳层顶栏 | `App.vue` + `AppLogo` | 品牌 Logo + 分段导航 |
 | 熔炉桌宠 | `FurnaceSprite` | 贴右、距底约三分之一；chatgpt-pets v2 图集按单帧人物区裁掉左右透明留白，不能把 192px 整格直接缩小；李慕婉 idle / running / waiting + 戳一下 waving，悬停注视；收起后仍是整个人 |
 | 熔炉干活面头像 | `FurnaceAvatar` | 仅 GUI 大头；开干活面时藏桌宠 |
-| 熔炉干活面 | `FurnaceWorkspace` | GUI 对话框气泡可滚动 / TUI 铺满原生 Grok，右侧箭头展开同一份对话记录；**返回群聊**只关皮；顶栏「进程」里**关闭熔炉 / 新开熔炉** |
-| 炼化失败 → 熔炉 | `RefineFurnaceLaunchDialog` + `useFurnaceSync` | 设置或文档中心试跑未通过 → 弹窗选 Grok/Cursor/外部；跳进熔炉：`/workbench?furnace=1&agent=grok\|cursor&refineMemberId=`，任务写入剪贴板后在 TUI 粘贴 |
+| 熔炉干活面 | `FurnaceWorkspace` | 打开即 grok build 对话（ACP）；**返回群聊**只关皮；顶栏「进程」里**关闭熔炉 / 新开熔炉** |
+| 炼化失败 → 熔炉 | `RefineFurnaceLaunchDialog` + `useFurnaceSync` | 设置或文档中心试跑未通过 → 进入 grok build 对话：`/workbench?furnace=1&agent=grok&refineMemberId=` |
 | Logo | `components/AppLogo.vue` · `assets/logo.svg` | **左人 · 中文档 · 右机**（人机协同办公）；见 [product-brand-logo.md](./product-brand-logo.md) |
 | 左栏会话 | `Conversations` + 开聊条 | 群模板 / 成员分组下拉 → 开聊；`items` + `v-model:active` |
 | 中栏消息 | `BubbleList` | **`noStyle`** 去组件外壳；`#content` 内 `.bubble-rich` 单层气泡；`#header` 发送人、`#avatar` 首字 |
@@ -63,7 +63,7 @@ app.use(ElementPlusX)
 | 右栏流程 | 自研 `flow-step` | 当前 / 执行中呼吸 / **未执行** / 完成落定 / **场外**；适配步骤节点标题上打「适配」角标（2026-08-27 收回独立筛选 Tab，角标已经够用）|
 | 右栏资源 | 自研 resources pane | 进程登记、目录占用提示、再杀一次、归档对方 |
 | 右栏群报告 | 自研 announce 卡片 | **# 参数** + 各节点入出；刷新 / **打开 MD**（`ANNOUNCEMENT.md`） |
-| 设置 | `el-form` / `el-table` / `el-drawer` | 成员、群模板、**Grok Build 教程**（未装/未登录时弹；已登录点精灵直接开 TUI） |
+| 设置 | `el-form` / `el-table` / `el-drawer` | 成员、群模板、**Grok Build 教程**（未装/未登录时弹；已登录点精灵直接开 grok build 对话） |
 | 支持与交流 | `Support.vue` | 侧栏浅灰「其它」分区，非项目功能 |
 
 ### XSender 注意（必读）
@@ -141,7 +141,7 @@ Enter 发送：`submit-type="enter"`（Shift+Enter 换行）。自测脚本：`s
 3. `TerminalWorkspace` 使用异步组件加载，普通会话不必加载 `xterm.js`。
 4. 终端获得焦点后键盘直接写入 PTY；多行粘贴需要确认。
 5. 终端输出通过有限 replay 字符串进入 xterm；消息卡仅显示清理 ANSI 后的末尾摘要。**6.1.0**：进程结束或服务重启后，已结束终端从 `terminal_sessions` + 日志 tail 回填为**只读定格卡**（文本，非位图）；`rehydrated` 条目默认不展示「进入终端」主按钮。
-6. 顶栏可切换整个工作台全屏；终端工具栏可切换 **满屏**（铺满 HTML 页面）与 **全屏**（浏览器系统全屏）。满屏层 Teleport 到 `body`，避免中栏毛玻璃（`backdrop-filter`）把 `position: fixed` 锁在卡片内。**熔炉**默认 `FurnaceWorkspace`：铺满 GUI，可切 TUI、可「缩小」回三栏。
+6. 顶栏可切换整个工作台全屏；终端工具栏可切换 **满屏**（铺满 HTML 页面）与 **全屏**（浏览器系统全屏）。满屏层 Teleport 到 `body`，避免中栏毛玻璃（`backdrop-filter`）把 `position: fixed` 锁在卡片内。**熔炉**打开就是 grok build 对话，可「缩小」回三栏。
 
 ### Composer 三快捷（已实现）
 

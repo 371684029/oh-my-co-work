@@ -156,10 +156,8 @@ export const FURNACE_AGENT = {
   CURSOR: 'cursor',
 }
 
-export function normalizeFurnaceAgent(v) {
-  return String(v || '').trim().toLowerCase() === FURNACE_AGENT.CURSOR
-    ? FURNACE_AGENT.CURSOR
-    : FURNACE_AGENT.GROK
+export function normalizeFurnaceAgent() {
+  return FURNACE_AGENT.GROK
 }
 
 /** 从终端公开字段判断当前熔炉 Agent（显式 furnaceAgent 优先） */

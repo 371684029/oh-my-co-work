@@ -55,6 +55,7 @@ export const settingsMembersEn = {
     refineFurnaceLaunchTitle: 'Edit this tool in the furnace',
     refineFurnaceLaunchHint:
       'The furnace edits this member using the script path in the drawer. Probe result does not block entry.',
+    refineFurnaceGrokNote: 'This opens grok build chat and edits the current member.',
     refineFurnaceCursorNote:
       'Cursor and Grok share the same ACTIVE binding. Cursor furnace mirrors skills into `.cursor/rules` (same sources as Grok `.grok/skills`).',
     refineFurnaceTargetGrok: 'Grok furnace',

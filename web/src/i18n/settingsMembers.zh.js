@@ -70,6 +70,7 @@ export const settingsMembersZh = {
     refineFurnaceNeedSave: '先保存成员，再进入熔炉改这个工具',
     refineFurnaceLaunchTitle: '进入熔炉改这个工具',
     refineFurnaceLaunchHint: '熔炉会按当前抽屉里的脚本路径改这个成员。试跑成败不拦进入。',
+    refineFurnaceGrokNote: '进入后直接和 grok build 对话，改当前成员。',
     refineFurnaceCursorNote:
       'Cursor 与 Grok 共用 ACTIVE 绑定；进入 Cursor 熔炉时会镜像 Skills 到工作区 `.cursor/rules`（与 Grok `.grok/skills` 同源）。',
     refineFurnaceTargetGrok: 'Grok 熔炉',

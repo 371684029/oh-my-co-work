@@ -81,7 +81,7 @@ export const terminalPrefs = ref({
   autoCollapseOnExit: false,
   scrollback: 5000,
 })
-export const furnaceSurface = ref('tui')
+export const furnaceSurface = ref('chat')
 
 // ===== 会话列表筛选 =====
 export const listFilter = ref('all')

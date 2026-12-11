@@ -14,7 +14,6 @@ export function isEventWithinFurnaceRoot(root, event) {
 /** Ctrl/Cmd+1/2 agent switch; returns agent kind or null. */
 export function furnaceAgentFromHotkey(key) {
   if (key === '1') return 'grok'
-  if (key === '2') return 'cursor'
   return null
 }
 

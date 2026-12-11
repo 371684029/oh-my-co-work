@@ -10,7 +10,7 @@
 | --- | --- |
 | 平台 | Windows 桌面 zip/exe 是唯一功能线。Web / Linux / macOS 只修崩溃、白屏、数据丢失 |
 | 数据 | 本地优先。不做云端多租户，不做文档中心自更新大包 |
-| 熔炉 | 只托管本机官方 `grok` / `cursor-agent` CLI（PTY）。不做自研 Chat API，不直连模型厂商 |
+| 熔炉 | 只托管本机官方 `grok agent stdio`（ACP）。不做自研 Chat API，不直连模型厂商，不再托管 `cursor-agent` |
 | 自治 | L3 流程嵌入 + 人工闸门。不做 L4 无人值守全自治 |
 | 编排 | 不做 BPMN，不做精确断点续跑 |
 | 发布 | 桌面产物是解压即用的 zip/exe，不做 MSI 安装器 |

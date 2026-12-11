@@ -4,13 +4,14 @@
  * 要清上下文必须杀进程再 spawn 一条新 grok。
  */
 import { getDb, parseJson } from './db.js'
-import { isFurnaceMember, MEMBER_KIND, normalizeFurnaceAgent } from '@acw/shared'
+import { isFurnaceMember, MEMBER_KIND } from '@acw/shared'
 import { listMembers, getGroup } from './services.js'
 import { runMember } from './runners.js'
 import { syncFurnaceSessionContext } from './furnaceSituation.js'
 import { killTerminal, listSessionTerminals } from './terminal/terminalService.js'
 import { killMemberProcesses } from './processRegistry.js'
 import { archiveFurnaceTranscript } from './furnaceArchive.js'
+import { closeFurnaceAcp } from './furnaceAcpHost.js'
 
 function furnaceMember() {
   return listMembers({ includeDemo: true }).find((m) => isFurnaceMember(m)) || null
@@ -43,6 +44,7 @@ export function closeFurnace(sessionId) {
   const member = furnaceMember()
   if (!member) throw new Error('未找到熔炉成员')
   let killed = 0
+  if (closeFurnaceAcp(sessionId)) killed += 1
   for (const t of listSessionTerminals(sessionId, { includeReplay: false })) {
     if (t.memberId !== member.id) continue
     if (!isLiveStatus(t.status)) continue
@@ -64,7 +66,7 @@ export async function reopenFurnace(sessionId, { agent, archiveTranscript = fals
   if (member.kind !== MEMBER_KIND.SCRIPT) {
     throw new Error('熔炉还没接到 Grok，请先在设置里打开 Grok Build')
   }
-  const furnaceAgent = normalizeFurnaceAgent(agent)
+  const furnaceAgent = 'grok'
   let archived = null
   if (archiveTranscript && terminalId) {
     try {

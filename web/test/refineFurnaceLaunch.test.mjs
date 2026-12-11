@@ -13,23 +13,23 @@ import {
 
 test('normalizeRefineFurnaceTarget defaults to grok', () => {
   assert.equal(normalizeRefineFurnaceTarget(''), 'grok')
-  assert.equal(normalizeRefineFurnaceTarget('cursor'), 'cursor')
+  assert.equal(normalizeRefineFurnaceTarget('cursor'), 'grok')
   assert.equal(normalizeRefineFurnaceTarget('bogus'), 'grok')
 })
 
 test('parseFurnaceLaunchQuery reads workbench deep link', () => {
   const q = parseFurnaceLaunchQuery({ furnace: '1', agent: 'cursor', refineMemberId: 'm1' })
   assert.equal(q.openFurnace, true)
-  assert.equal(q.agent, 'cursor')
+  assert.equal(q.agent, 'grok')
   assert.equal(q.refineMemberId, 'm1')
 })
 
 test('resolveFurnaceLaunchAgent prefers the stored intent over the route query', () => {
   assert.equal(
     resolveFurnaceLaunchAgent({ intent: { agent: 'cursor' }, query: { agent: 'grok' } }),
-    'cursor',
+    'grok',
   )
-  assert.equal(resolveFurnaceLaunchAgent({ query: { agent: 'cursor' } }), 'cursor')
+  assert.equal(resolveFurnaceLaunchAgent({ query: { agent: 'cursor' } }), 'grok')
   assert.equal(resolveFurnaceLaunchAgent({ intent: {}, query: {} }), '')
 })
 

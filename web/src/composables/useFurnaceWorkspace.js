@@ -42,6 +42,7 @@ import {
   furnaceFooterHint,
 } from './furnaceWorkspacePresentation.js'
 import { resolveFurnaceComposerEl } from './furnaceComposerRefs.js'
+import { subscribeFurnaceAcp } from './furnaceAcpEvents.js'
 
 /**
  * 熔炉干活面（GUI/TUI 同一条 grok 进程）的状态与逻辑。
@@ -266,7 +267,56 @@ export function useFurnaceWorkspace(props, emit, refs) {
     nextTick(scrollLog)
   }
 
+  function appendAssistant(text) {
+    const body = String(text || '')
+    if (!body) return
+    const last = chatTurns.value[chatTurns.value.length - 1]
+    if (last?.role === 'assistant' && last.streaming) last.text += body
+    else chatTurns.value.push({ id: nextTurnId(), role: 'assistant', text: body, streaming: true })
+  }
+
+  async function sendAcp(payload) {
+    chatTurns.value.push({ id: nextTurnId(), role: 'user', text: payload })
+    stickBottom.value = true
+    nextTick(scrollLog)
+    try {
+      await api.sessions.furnacePrompt(props.sessionId, {
+        text: payload,
+        files: pendingFiles.value.map((file) => ({
+          name: file.name,
+          mime: file.mime,
+          relPath: file.relPath,
+          storedName: file.storedName,
+        })),
+      })
+    } catch (e) {
+      chatTurns.value.push({
+        id: nextTurnId(),
+        role: 'assistant',
+        text: e?.message || '发送失败',
+      })
+      ElMessage.warning(e?.message || '发送失败')
+    }
+  }
+
   function sendChat() {
+    if (props.terminal?.transport === 'acp') {
+      let payload
+      try {
+        payload = buildFurnacePtyAttachText(draft.value, pendingFiles.value, { agent: 'grok' })
+      } catch (e) {
+        ElMessage.warning(e?.message || '附件无效')
+        return
+      }
+      if (!payload || !isRunning.value || uploading.value) return
+      pushInputHistory(furnaceScopeKey(props.sessionId, 'grok'), payload)
+      furnaceHistIndex = -1
+      draft.value = ''
+      saveInputDraft(furnaceScopeKey(props.sessionId, 'grok'), '')
+      pendingFiles.value = []
+      sendAcp(payload)
+      return
+    }
     let payload
     try {
       payload = buildFurnacePtyAttachText(draft.value, pendingFiles.value, {
@@ -419,7 +469,19 @@ export function useFurnaceWorkspace(props, emit, refs) {
     }
   }
 
+  let stopAcp = () => {}
   onMounted(() => {
+    stopAcp = subscribeFurnaceAcp((event) => {
+      if (!props.sessionId || event?.sessionId !== props.sessionId) return
+      if (event.kind === 'delta') appendAssistant(event.text)
+      else if (event.kind === 'tool') appendAssistant(`\n工具 · ${event.name || '工具'}\n`)
+      else if (event.kind === 'done') {
+        const last = chatTurns.value[chatTurns.value.length - 1]
+        if (last?.streaming) last.streaming = false
+      }
+      stickBottom.value = true
+      nextTick(scrollLog)
+    })
     furnaceWorkspaceOpen.value = true
     try {
       showInputTips.value = localStorage.getItem('acw.furnace.tips.v1') !== '1'
@@ -431,6 +493,7 @@ export function useFurnaceWorkspace(props, emit, refs) {
   })
 
   onUnmounted(() => {
+    stopAcp()
     furnaceWorkspaceOpen.value = false
     transcriptUnsub?.()
     transcriptUnsub = null

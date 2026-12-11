@@ -104,7 +104,7 @@ export const settingsPrefsEn = {
   grok: {
     title: 'Grok Build',
     hintPrefix:
-      'Furnace defaults to full TUI. Grok and Cursor CLI use separate PTYs. GUI entry is hidden (4.8). See',
+      'Opening the furnace enters grok build chat (local grok agent stdio). Cursor CLI is no longer started. The setup guide opens only when install or login is missing. See',
     hintLink: 'Grok Build guide',
     configured: 'Grok configured',
     configuredHint: 'On by default: furnace member runs local grok; off keeps chat echo only.',
@@ -114,7 +114,8 @@ export const settingsPrefsEn = {
       'Custom path receives AGENTS.md / skill sync. Non-default dirs require confirmation before sync. Do not point at ~/.grok home.',
     command: 'Launch command',
     cursorCommand: 'Cursor CLI command',
-    cursorHint: 'Furnace “Cursor CLI” tab spawns this command (default cursor-agent).',
+    cursorHint: 'The furnace no longer starts Cursor CLI.',
+    acpHint: 'Opening the furnace enters grok build chat. The local command is grok agent stdio.',
     defaultSurface: 'Default furnace surface',
     surfaceTui: 'Full TUI',
     surfaceHint: 'GUI hidden. Use toolbar for fullscreen or return to three-column layout.',

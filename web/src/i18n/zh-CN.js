@@ -179,13 +179,13 @@ export const strings = {
     compose: {
       tipsTitle: '熔炉三件套',
       tipsDescription:
-        '复制：终端里先选中再 Ctrl/Cmd+C（有选区不会中断任务）；粘贴：多行请用 TUI + Shift+Ctrl/Cmd+V；选择：Shift 拖选或 macOS Option 点击。',
+        'Enter 发送，Shift+Enter 换行。附件先落到熔炉目录，图片会一并交给 grok build。',
       placeholder: '问进度、适配或过闸… Enter 发送，Shift+Enter 换行',
       removePending: '去掉',
       attachmentTitle: '文件落到熔炉工作目录 inbox/；发送时把相对路径写成一行写进 grok，不是官方附件通道',
       uploading: '上传中…',
       attachment: '附件',
-      barHint: '同一条 grok · 菜单请切 TUI · 附件最多 8 个',
+      barHint: '同一条 grok build · 附件最多 8 个',
       send: '发送',
       chatPending: '正在写…',
       jumpLatest: '回到最新',
@@ -228,7 +228,7 @@ export const strings = {
     },
     footer: {
       stopped: '进程已结束 · 点「新开熔炉」开空对话；返回群聊只关皮',
-      chatPagefill: '对话框可上翻 · 长合同在文件里 · 模型菜单切 TUI 用键盘',
+      chatPagefill: '对话框可上翻 · 长合同在文件里 · 这就是 grok build',
       chatInline: '已在三栏中栏 · 可再满屏或全屏',
       tuiFocused: 'TUI 输入中 · Esc 退出焦点 · 右侧箭头展开记录 · 菜单用键盘',
       tuiPagefillEsc: '再按 Esc 缩小回工作台',

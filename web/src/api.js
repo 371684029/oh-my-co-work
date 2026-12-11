@@ -215,6 +215,11 @@ export const api = {
         method: 'POST',
         body: '{}',
       }),
+    furnacePrompt: (id, body) =>
+      req(`/sessions/${id}/furnace/prompt`, {
+        method: 'POST',
+        body: JSON.stringify(body || {}),
+      }),
     closeFurnace: (id) => req(`/sessions/${id}/furnace/close`, { method: 'POST', body: '{}' }),
     reopenFurnace: (id, body = {}) =>
       req(`/sessions/${id}/furnace/reopen`, {

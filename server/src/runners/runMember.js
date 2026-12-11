@@ -10,10 +10,10 @@ import { DATA_ROOT } from '../db.js'
 import { resolveShowScriptPopup } from '../appSettings.js'
 import { consoleChildEnv } from '../consoleEncoding.js'
 import { runTerminal } from '../terminal/terminalService.js'
-import { applyFurnaceGrokRuntime } from '../furnaceSituation.js'
+import { prepareFurnaceGrokLaunch } from '../furnaceSituation.js'
+import { startFurnaceAcp } from '../furnaceAcpHost.js'
 import { composeMemberPrompt } from '../promptSnippets.js'
 import { getAppSettings } from '../appSettings.js'
-import { listAgentDefinitions } from '../agentRegistry.js'
 import { getScriptWorkDir } from './scriptWorkDir.js'
 import { resolveCwdForScript, resolveScriptFilePath } from './cwdResolve.js'
 import { resolveLaunchSpec } from './launchSpec.js'
@@ -131,21 +131,10 @@ export async function runMember(
     }
 
     let cwd = resolveCwdForScript(script, mode === 'file' ? filePath : null)
-    let furnaceLaunch = null
-    let furnaceAgent = null
-    if (isFurnaceMember(member)) {
-      const fx = await applyFurnaceGrokRuntime({
-        member,
-        sessionId,
-        command,
-        furnaceAgent: sessionContext?.furnaceAgent,
-      })
-      if (fx) {
-        if (mode !== 'file') command = fx.command
-        cwd = fx.cwd
-        furnaceLaunch = fx.launch || null
-        furnaceAgent = fx.furnaceAgent || null
-      }
+    const furnaceMember = isFurnaceMember(member)
+    if (furnaceMember) {
+      const prepared = prepareFurnaceGrokLaunch({ sessionId })
+      if (prepared?.cwd) cwd = prepared.cwd
     }
     if (!cwd) {
       return {
@@ -202,26 +191,31 @@ export async function runMember(
     }
     delete env.ACW_VERIFY
 
-    const launch =
-      furnaceLaunch ||
-      resolveLaunchSpec({
-        filePath,
-        command,
-        shell: script.shell,
-        runtime: script.runtime,
-        args,
+    if (furnaceMember) {
+      return startFurnaceAcp({
+        sessionId,
+        memberId: member.id,
+        nodeInstanceId,
+        cwd,
+        env,
+        label,
       })
+    }
+
+    const launch = resolveLaunchSpec({
+      filePath,
+      command,
+      shell: script.shell,
+      runtime: script.runtime,
+      args,
+    })
 
     console.log(
       `[acw] script run label=${label} file=${filePath || '-'} cwd=${cwd} mode=${script.executionMode || 'terminal'} popup=${showConsole}`,
     )
 
     if (usesTerminalExecution(script)) {
-      let adapter = script.adapter || script.terminal?.adapter || null
-      if (!adapter && furnaceAgent) {
-        const def = listAgentDefinitions().find((d) => d.id === furnaceAgent)
-        if (def?.structuredAdapter === 'jsonl') adapter = 'jsonl'
-      }
+      const adapter = script.adapter || script.terminal?.adapter || null
       if (script.sandbox?.readOnly === true) {
         env.ACW_SANDBOX_READONLY = '1'
       }
@@ -236,10 +230,9 @@ export async function runMember(
         label,
         successCodes,
         stdinText: passStdin && humanInput != null ? String(humanInput) : script.stdinText || null,
-        cols: isFurnaceMember(member) ? 120 : script.terminal?.cols,
-        rows: isFurnaceMember(member) ? 40 : script.terminal?.rows,
+        cols: script.terminal?.cols,
+        rows: script.terminal?.rows,
         adapter,
-        furnaceAgent,
       })
     }
 

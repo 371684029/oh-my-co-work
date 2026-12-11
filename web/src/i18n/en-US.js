@@ -179,14 +179,14 @@ export const strings = {
     compose: {
       tipsTitle: 'Furnace input tips',
       tipsDescription:
-        'Copy: select in terminal then Ctrl/Cmd+C (selection does not stop the job). Paste: multiline via TUI + Shift+Ctrl/Cmd+V. Select: Shift+drag or Option+click on macOS.',
+        'Enter sends, Shift+Enter inserts a line. Files land in the furnace folder; images go to grok build with the message.',
       placeholder: 'Ask about progress, adapt, or gates… Enter to send, Shift+Enter for newline',
       removePending: 'Remove',
       attachmentTitle:
         'Files land in furnace inbox/; sending writes relative paths into grok, not official attachments',
       uploading: 'Uploading…',
       attachment: 'Attach',
-      barHint: 'One grok stream · switch to TUI for menus · up to 8 files',
+      barHint: 'One grok build session · up to 8 files',
       send: 'Send',
       chatPending: 'Writing…',
       jumpLatest: 'Jump to latest',
@@ -229,7 +229,7 @@ export const strings = {
     },
     footer: {
       stopped: 'Process ended · open a new furnace or go back to chat',
-      chatPagefill: 'Scroll chat · long docs in files · switch to TUI for model menu',
+      chatPagefill: 'Scroll the chat · long docs stay in files · this is grok build',
       chatInline: 'Inline in workbench · page fill or fullscreen available',
       tuiFocused: 'TUI focused · Esc to blur · arrow for history · keyboard menus',
       tuiPagefillEsc: 'Press Esc to leave page fill',

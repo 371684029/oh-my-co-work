@@ -24,9 +24,11 @@ const presentationSrc = fs.readFileSync(
   'utf8',
 )
 
-test('熔炉默认隐藏 GUI 入口', () => {
-  assert.match(vueSrc, /const guiEnabled = false/)
-  assert.match(headSrc, /v-if="guiEnabled"/)
+test('打开熔炉就是 grok build 对话', () => {
+  assert.match(vueSrc, /const guiEnabled = true/)
+  assert.match(vueSrc, /const surface = ref\('chat'\)/)
+  assert.doesNotMatch(headSrc, /role="tablist"/)
+  assert.doesNotMatch(vueSrc, /FurnaceTuiSurface/)
 })
 
 test('GUI 对话区是独立滚动容器，不靠撑高整页', () => {
@@ -53,7 +55,7 @@ test('TUI 历史走右侧抽屉，不抢 Grok 滚轮、不垫顶栏', () => {
   assert.match(tuiSurfaceSrc, /FurnaceTuiDrawer/)
   assert.match(tuiDrawerSrc, /class="furnace-tui-toggle"/)
   assert.match(tuiDrawerSrc, /class="furnace-tui-drawer"/)
-  assert.match(vueSrc, /tuiHistoryOpen/)
+  assert.doesNotMatch(vueSrc, /tuiHistoryOpen/)
   assert.match(vueSrc, /chatTurns/)
   assert.match(presentationSrc, /furnace\.footer\.tuiFocused/)
   assert.doesNotMatch(vueSrc, /preserve-history/)
@@ -68,8 +70,7 @@ test('熔炉 Agent 快捷键只在熔炉内处理，并会 ensure-agent', () => 
   assert.match(hotkeysSrc, /furnaceAgentFromHotkey/)
   assert.match(vueSrc, /setActiveAgent/)
   assert.match(vueSrc, /ensure-agent/)
-  assert.match(headSrc, /furnaceAgentGrokTitle/)
-  assert.match(headSrc, /role="tablist"/)
+  assert.doesNotMatch(headSrc, /furnaceAgentGrokTitle/)
 })
 
 test('TUI 仍节流解析 replay 供抽屉，并提供回到底部', () => {
@@ -80,7 +81,7 @@ test('TUI 仍节流解析 replay 供抽屉，并提供回到底部', () => {
   assert.match(hookSrc, /parsedTranscript/)
   assert.match(hookSrc, /function syncAssistantFromTranscript\(\) \{[\s\S]*parsedTranscript/)
   assert.match(hookSrc, /watch\(parsedTranscript/)
-  assert.match(vueSrc, /scrollFurnaceTuiBottom/)
+  assert.doesNotMatch(vueSrc, /scrollFurnaceTuiBottom/)
   assert.match(tuiSurfaceSrc, /defineExpose\(\{ scrollToBottom \}\)/)
 })
 

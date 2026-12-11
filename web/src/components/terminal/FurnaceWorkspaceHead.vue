@@ -11,57 +11,11 @@
           {{ furnaceBackToChatLabel() }}
         </button>
         <span class="furnace-divider" aria-hidden="true" />
-        <div class="furnace-agent-tabs" role="tablist" :aria-label="furnaceAgentTabsAria()">
-          <button
-            type="button"
-            role="tab"
-            class="furnace-agent-tab"
-            :class="{ active: activeAgent === 'grok' }"
-            :aria-selected="activeAgent === 'grok'"
-            :title="furnaceAgentGrokTitle()"
-            @click="$emit('select-agent', 'grok')"
-          >
-            <span class="agent-dot grok" aria-hidden="true" />
-            {{ furnaceAgentGrokTabLabel() }}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            class="furnace-agent-tab"
-            :class="{ active: activeAgent === 'cursor' }"
-            :aria-selected="activeAgent === 'cursor'"
-            :title="furnaceAgentCursorTitle()"
-            @click="$emit('select-agent', 'cursor')"
-          >
-            <span class="agent-dot cursor" aria-hidden="true" />
-            {{ furnaceAgentCursorTabLabel() }}
-          </button>
-        </div>
         <div class="furnace-identity">
           <span class="furnace-state">{{ statusText }}</span>
         </div>
       </div>
       <div class="furnace-actions">
-        <button
-          v-if="guiEnabled"
-          type="button"
-          class="furnace-btn"
-          :class="{ on: surface === 'chat' }"
-          :title="furnaceGuiModeTitle()"
-          @click="$emit('update:surface', 'chat')"
-        >
-          {{ furnaceGuiLabel() }}
-        </button>
-        <button
-          v-if="guiEnabled"
-          type="button"
-          class="furnace-btn"
-          :class="{ on: surface === 'tui' }"
-          :title="furnaceTuiModeTitle()"
-          @click="$emit('update:surface', 'tui')"
-        >
-          {{ furnaceTuiLabel() }}
-        </button>
         <button
           type="button"
           class="furnace-btn"
@@ -145,11 +99,6 @@ import { onBeforeUnmount, onMounted, ref, computed, watch } from 'vue'
 import ElMessage from 'element-plus/es/components/message/index.mjs'
 import { api } from '../../api.js'
 import {
-  furnaceAgentCursorTabLabel,
-  furnaceAgentCursorTitle,
-  furnaceAgentGrokTabLabel,
-  furnaceAgentGrokTitle,
-  furnaceAgentTabsAria,
   furnaceBackToChatLabel,
   furnaceBackToChatTitle,
   furnaceBrowserFullscreenTitle,
@@ -163,15 +112,11 @@ import {
   furnaceFocusResumeLabel,
   furnaceFocusResumeToast,
   furnaceFullscreenLabel,
-  furnaceGuiLabel,
-  furnaceGuiModeTitle,
   furnacePagefillLabel,
   furnacePagefillTitle,
   furnaceProcessMenuSummary,
   furnaceProcessMenuTitle,
   furnaceReopenLabel,
-  furnaceTuiLabel,
-  furnaceTuiModeTitle,
 } from '../../composables/furnaceWorkspaceCopy.js'
 
 const props = defineProps({

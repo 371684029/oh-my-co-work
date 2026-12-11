@@ -66,6 +66,6 @@ test('reopenFurnace with cursor agent still binds the furnace node', async () =>
   const member = ensureAdminMember()
   const session = createSessionFromMember(member.id)
   const r = await reopenFurnace(session.id, { agent: 'cursor' })
-  assert.equal(r.furnaceAgent, 'cursor')
+  assert.equal(r.furnaceAgent, 'grok')
   assert.equal(r.nodeInstanceId, furnaceNodeId(session.id, member.id))
 })

@@ -25,6 +25,7 @@ import {
   terminalOutputForgetAll,
 } from '../../../composables/terminalOutputBridge.js'
 import { api, connectSessionWs } from '../../../api'
+import { publishFurnaceAcp } from '../../../composables/furnaceAcpEvents.js'
 import { notificationPrefsRef, shouldNotifyLevel } from '../../../composables/useNotificationPrefs.js'
 import { syncTrayStatus } from '../../../composables/syncTrayStatus.js'
 import { refreshDocsForSession } from '../../docs/docsListStore.js'
@@ -481,6 +482,10 @@ function bindWs(sessionId) {
         return
       }
       if (activeId.value !== sessionId) return
+      if (ev.type === 'furnace.acp') {
+        publishFurnaceAcp({ ...(ev.payload || {}), sessionId })
+        return
+      }
       if (ev.type === 'terminal.opened') {
         const terminal = ev.payload?.terminal
         upsertTerminal({

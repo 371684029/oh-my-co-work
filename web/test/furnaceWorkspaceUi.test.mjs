@@ -14,7 +14,7 @@ test('furnaceAgentDisplayLabel', () => {
 
 test('furnaceAgentFromHotkey maps digits', () => {
   assert.equal(furnaceAgentFromHotkey('1'), 'grok')
-  assert.equal(furnaceAgentFromHotkey('2'), 'cursor')
+  assert.equal(furnaceAgentFromHotkey('2'), null)
   assert.equal(furnaceAgentFromHotkey('3'), null)
 })
 

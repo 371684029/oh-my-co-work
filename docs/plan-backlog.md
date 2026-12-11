@@ -11,7 +11,7 @@
 行为以代码和 [README「已实现」](../README.md) 为准，不再按旧 plan 重做：
 
 - 群聊 Workflow、人工闸门、脚本与 PTY 终端
-- 熔炉：本机官方 `grok` / `cursor-agent` CLI（PTY），不是自研 Chat API
+- 熔炉：本机官方 `grok agent stdio`（ACP），打开即 grok build 对话。不托管 `cursor-agent`，不是自研 Chat API
 - 文档中心、炼化 unified diff、备份恢复、Windows 桌面 zip/exe
 - 6.11～6.14.1 已在 main：炼化备份键、全局搜索、patch 导出、Skill 单写、群报告用群聊名、深色壳层
 

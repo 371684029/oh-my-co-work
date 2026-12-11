@@ -48,7 +48,7 @@ export function createSessionLoadActions({
     try {
       const s = await api.appSettings.get()
       if (s?.terminal) terminalPrefs.value = { ...terminalPrefs.value, ...s.terminal }
-      furnaceSurface.value = 'tui'
+      furnaceSurface.value = 'chat'
     } catch {
       /* keep defaults */
     }

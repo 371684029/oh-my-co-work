@@ -52,7 +52,7 @@ test('sessionDetailState refs are readable/writable', () => {
   listFilter.value = 'pinned'
   assert.equal(listFilter.value, 'pinned')
   listFilter.value = 'all'
-  assert.equal(furnaceSurface.value, 'tui')
+  assert.equal(furnaceSurface.value, 'chat')
   assert.equal(terminalPrefs.value.theme, 'project-dark')
   assert.equal(composerHistIndex, -1)
 })

@@ -104,7 +104,7 @@ export const settingsPrefsZh = {
   grok: {
     title: 'Grok Build',
     hintPrefix:
-      '熔炉默认铺满 TUI。Grok 与 Cursor CLI 分属独立 PTY，顶栏 Tab 切换，互不杀进程。GUI 入口已隐藏（4.8 专心双 Agent 终端）。仅缺安装或登录时打开教程。完整步骤见',
+      '打开熔炉就是 grok build 对话（本机 grok agent stdio）。不再启动 Cursor CLI。仅缺安装或登录时打开教程。完整步骤见',
     hintLink: 'Grok Build 教程',
     configured: '已配置 Grok',
     configuredHint: '默认开。熔炉成员接到本机 grok 命令；关掉则只留聊天回声。',
@@ -114,7 +114,8 @@ export const settingsPrefsZh = {
       '自定义路径时写入 AGENTS.md / 同步 Skills；非默认目录同步前会二次确认。勿指到 ~/.grok 家目录。',
     command: '启动命令',
     cursorCommand: 'Cursor CLI 命令',
-    cursorHint: '熔炉顶栏「Cursor CLI」会 spawn 此命令（默认 cursor-agent，探测时也会试 agent）。',
+    cursorHint: '熔炉不再启动 Cursor CLI。',
+    acpHint: '打开熔炉即进入 grok build 的对话。本机命令是 grok agent stdio。',
     defaultSurface: '开熔炉默认',
     surfaceTui: '铺满 TUI',
     surfaceHint: 'GUI 入口已隐藏。工具栏可「满屏 / 退出满屏」或缩小回三栏。',
