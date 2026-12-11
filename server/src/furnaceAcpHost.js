@@ -103,7 +103,7 @@ export async function startFurnaceAcp({
   }
   const id = uid('term')
   const runId = uid('run')
-  const entry = adoptAcpTerminal({
+  adoptAcpTerminal({
     id,
     runId,
     sessionId,

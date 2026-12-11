@@ -59,7 +59,7 @@ export function closeFurnace(sessionId) {
   return { ok: true, closed: true, killed }
 }
 
-export async function reopenFurnace(sessionId, { agent, archiveTranscript = false, terminalId } = {}) {
+export async function reopenFurnace(sessionId, { agent: _agent, archiveTranscript = false, terminalId } = {}) {
   const session = requireSession(sessionId)
   const member = furnaceMember()
   if (!member) throw new Error('未找到熔炉成员')

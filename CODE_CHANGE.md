@@ -3,6 +3,7 @@
 > 文件级变更台账。每个文件的增、删、改、移动都追加一条记录。
 > 随仓库提交（不在 gitignore 中）。按日期降序，最新在最上面。
 
+2026-12-11 | M | server/src/{furnaceAcpHost,furnaceLifecycle}.js | 去掉 ACP 宿主和重开熔炉里未使用的变量，通过 lint
 2026-12-11 | M | web/src/components/terminal/{furnaceLayout.css,FurnaceWorkspace.vue,FurnaceWorkspaceHead.vue,FurnaceChatComposer.vue,FurnaceChatTurns.vue,FurnaceChatWelcome.vue,FurnaceBuddyPanel.vue} | 熔炉对话改成居中玻璃皮：透顶栏、浮起的输入条、轻气泡
 2026-12-11 | A/M | server/src/acp/{jsonRpcStdio,grokAcp}.js, server/src/furnaceAcpHost.js, server/src/{runners/runMember,furnaceLifecycle,routes/sessionsRoutes,terminal/{publicTerminal,terminalService}}.js, server/test/{grokAcp,furnaceLifecycle}.test.js, web/src/{api.js,composables/{furnaceAcpEvents,useFurnaceWorkspace,refineFurnaceLaunch}.js,components/terminal/{FurnaceWorkspace,FurnaceWorkspaceHead,furnaceWorkspaceUi}.vue,views/settings/{PrefsGrokCard,RefineFurnaceLaunchDialog}.vue,views/workbench/composables/{useTerminalSessions,sessionDetailState,sessionDetailResetState,sessionLoadActions}.js,i18n/settings{Prefs,Members}.{zh,en}.js}, web/test/{furnaceWorkspaceUi,furnaceAgentHotkeys,refineFurnaceLaunch}.test.mjs, shared/index.js, docs/{plan-furnace-acp.md,plan-backlog.md,plan-backlog-wont-do.md,spec-frontend-components.md,product-mvp.md} | 熔炉改为 grok agent stdio（ACP）对话；去掉 Cursor 熔炉与 TUI 入口
 2026-12-10 | M | README.md | 已实现补上搜索定位、会话群聊/成员筛选；写明通知只留在本机、不外发飞书
