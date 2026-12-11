@@ -147,6 +147,16 @@ html.ecw-theme-dark .file-card:hover {
   background: var(--ecw-file-card-hover);
 }
 
+html.ecw-theme-dark .file-card.is-inverted {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+html.ecw-theme-dark .file-card.is-inverted:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
 html.ecw-theme-dark .furnace-ws-head,
 html.ecw-theme-dark .furnace-chat-welcome,
 html.ecw-theme-dark .furnace-turn {

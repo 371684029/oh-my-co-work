@@ -54,10 +54,6 @@ export function composerHashEmptyHint() {
   return t('workbench.composer.hashEmpty')
 }
 
-export function composerRemovePendingTitle() {
-  return t('workbench.composer.removePending')
-}
-
 export function composerSlashTriggerTitle() {
   return t('workbench.composer.slashTrigger')
 }

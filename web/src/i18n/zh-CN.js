@@ -91,6 +91,8 @@ export const strings = {
     timelineFilter: '筛选时间线事件',
     timelineReplayDialog: '终端回放',
     attachList: '待发送附件列表',
+    attachPreview: '预览图片 {name}',
+    attachOpen: '打开附件 {name}',
     attachRemove: '移除附件 {name}',
   },
   commandPalette: {
@@ -525,6 +527,7 @@ export const strings = {
       uploadNeedSession: '请先选择会话',
       uploadNoSession: '请先选择会话再添加文件',
       uploadAdded: '已添加 {count} 个文件',
+      attachOpenFail: '无法打开附件',
       panelClose: '关闭',
       slashSettings: '设置',
       slashEmpty: '无匹配指令 · 可在设置中添加',

@@ -46,6 +46,17 @@ async function req(path, options = {}) {
   return data
 }
 
+/** GET a protected file (chat attachment) with the local access token. */
+export async function fetchAuthedBlob(url) {
+  const token = await accessToken()
+  const res = await fetch(url, { headers: { 'X-ACW-Token': token } })
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}))
+    throw new Error(data.error || res.statusText || '无法读取附件')
+  }
+  return res.blob()
+}
+
 export const api = {
   health: () => req('/health'),
   notify: (payload) => req('/notify', { method: 'POST', body: JSON.stringify(payload) }),

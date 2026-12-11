@@ -206,22 +206,13 @@
                       :session-id="activeId"
                       @open-doc="onBubbleOpenDoc"
                     />
-                    <div v-if="item.attachments?.length" class="bubble-files">
-                      <a
+                    <div v-if="item.attachments?.length" class="bubble-files" @click.stop>
+                      <ChatAttachment
                         v-for="f in item.attachments"
                         :key="f.id || f.url"
-                        class="file-card"
-                        :href="f.url"
-                        target="_blank"
-                        rel="noopener"
-                        @click.stop
-                      >
-                        <span class="file-card-icon">{{ fileIcon(f) }}</span>
-                        <span class="file-card-meta">
-                          <span class="file-card-name">{{ f.name }}</span>
-                          <span class="file-card-size">{{ formatSize(f.size) }}</span>
-                        </span>
-                      </a>
+                        :file="f"
+                        :inverted="item.placement === 'end'"
+                      />
                     </div>
                   </div>
                 </template>
@@ -274,6 +265,7 @@ import ElMessage from 'element-plus/es/components/message/index.mjs'
 import { useRoute, useRouter } from 'vue-router'
 import AppLogo from '../components/AppLogo.vue'
 import TerminalSessionCard from '../components/terminal/TerminalSessionCard.vue'
+import ChatAttachment from '../components/ChatAttachment.vue'
 import MessageDocText from '../components/MessageDocText.vue'
 import NotificationInbox from '../components/NotificationInbox.vue'
 import SessionRail from './workbench/components/SessionRail.vue'
@@ -294,8 +286,6 @@ import {
   doDelete,
   markSessionDone,
   bubbleList,
-  fileIcon,
-  formatSize,
   startingChat,
   startDemoChat,
   openDocsHub,
@@ -833,58 +823,12 @@ onUnmounted(() => {
 .bubble-files {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 6px;
 }
 
-.file-card {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  max-width: 100%;
-  padding: 8px 12px;
-  border-radius: 12px;
-  background: var(--ecw-file-card-bg);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  text-decoration: none;
-  color: inherit;
-  transition: background 0.15s ease, box-shadow 0.15s ease;
-}
-
-.file-card:hover {
-  background: var(--ecw-file-card-hover);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-}
-
-.elx-bubble--end .file-card,
-.wb-chat-scroll :deep(.elx-bubble--end) .file-card {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.28);
-  color: #fff;
-}
-
-.file-card-icon {
-  font-size: 18px;
-}
-
-.file-card-meta {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.file-card-name {
-  font-size: 13px;
-  font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 240px;
-}
-
-.file-card-size {
-  font-size: 11px;
-  opacity: 0.75;
+.bubble-rich.is-end .bubble-files {
+  align-items: flex-end;
 }
 
 /* —— 欢迎态：居中主视觉，字号与颜色统一 —— */
