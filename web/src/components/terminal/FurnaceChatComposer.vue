@@ -12,16 +12,10 @@
       class="furnace-file-input"
       @change="$emit('file-input-change', $event)"
     />
-    <el-alert
-      v-if="showInputTips"
-      type="info"
-      :closable="true"
-      show-icon
-      class="furnace-input-tips"
-      :title="furnaceInputTipsTitle()"
-      :description="furnaceInputTipsDescription()"
-      @close="$emit('dismiss-tips')"
-    />
+    <p v-if="showInputTips" class="furnace-input-tips">
+      <span>{{ furnaceInputTipsDescription() }}</span>
+      <button type="button" :title="furnaceInputTipsTitle()" @click="$emit('dismiss-tips')">×</button>
+    </p>
     <div class="furnace-compose-main">
       <textarea
         ref="composerEl"
@@ -57,9 +51,9 @@
         </button>
         <span v-if="uploadError" class="furnace-upload-err">{{ uploadError }}</span>
         <span class="furnace-compose-hint">{{ furnaceComposeBarHint() }}</span>
+        <button type="submit" class="furnace-send" :disabled="!canSend">{{ furnaceSendLabel() }}</button>
       </div>
     </div>
-    <button type="submit" class="furnace-send" :disabled="!canSend">{{ furnaceSendLabel() }}</button>
   </form>
 </template>
 
@@ -111,11 +105,46 @@ defineExpose({
 <style scoped>
 .furnace-composer {
   display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(760px, calc(100% - 48px));
+  margin: 4px auto 18px;
+  padding: 12px 14px 10px;
+  border-radius: 22px;
+  background: var(--ecw-glass-strong);
+  border: 0.5px solid var(--ecw-glass-edge-strong);
+  box-shadow: var(--ecw-shadow-composer);
+  backdrop-filter: saturate(180%) blur(28px);
+  -webkit-backdrop-filter: saturate(180%) blur(28px);
+}
+
+.furnace-input-tips {
+  display: flex;
+  align-items: center;
   gap: 10px;
-  align-items: flex-end;
-  padding: 12px 3% 16px;
-  background: rgba(255, 255, 255, 0.92);
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  margin: 0;
+  padding: 6px 8px 6px 12px;
+  border-radius: 12px;
+  background: var(--ecw-accent-soft);
+  border: 0.5px solid var(--ecw-accent-mid);
+  color: var(--ecw-text-2);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.furnace-input-tips span {
+  flex: 1;
+  min-width: 0;
+}
+
+.furnace-input-tips button {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: var(--ecw-text-3);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .furnace-file-input {
@@ -134,13 +163,20 @@ defineExpose({
   flex: 1;
   width: 100%;
   resize: none;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  border-radius: 14px;
-  padding: 12px 14px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  padding: 6px 8px 2px;
   font: inherit;
   font-size: 15px;
-  min-height: 72px;
+  line-height: 1.5;
+  min-height: 52px;
+  color: var(--ecw-text-1);
   box-sizing: border-box;
+}
+
+.furnace-composer textarea::placeholder {
+  color: var(--ecw-text-3);
 }
 
 .furnace-pending {
@@ -155,9 +191,11 @@ defineExpose({
   gap: 4px;
   max-width: 16rem;
   font-size: 12px;
-  padding: 3px 8px;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.06);
+  color: var(--ecw-text-1);
+  background: var(--ecw-glass);
+  border: 0.5px solid var(--ecw-glass-edge);
 }
 
 .furnace-pending-chip button {
@@ -174,12 +212,35 @@ defineExpose({
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+}
+
+.furnace-btn {
+  flex: 0 0 auto;
+  border: 0.5px solid var(--ecw-glass-edge);
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: var(--ecw-control-bg);
+  color: var(--ecw-text-2);
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.furnace-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .furnace-compose-hint,
 .furnace-upload-err {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 11px;
-  color: #6e6e73;
+  color: var(--ecw-text-3);
 }
 
 .furnace-upload-err {
@@ -187,13 +248,17 @@ defineExpose({
 }
 
 .furnace-send {
+  flex: 0 0 auto;
+  margin-left: auto;
   border: 0;
-  border-radius: 12px;
-  padding: 12px 18px;
-  background: #007aff;
+  border-radius: 999px;
+  padding: 8px 18px;
+  background: var(--ecw-accent);
   color: #fff;
-  font-size: 14px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
   cursor: pointer;
+  box-shadow: 0 6px 16px var(--ecw-glow);
 }
 
 .furnace-send:disabled {

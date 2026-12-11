@@ -7,6 +7,13 @@
   overflow: hidden;
 }
 
+html.ecw-theme-dark .furnace-workspace.is-chat {
+  background:
+    radial-gradient(ellipse 64% 40% at 0% 0%, rgba(48, 92, 180, 0.42), transparent 58%),
+    radial-gradient(ellipse 46% 34% at 100% 0%, rgba(110, 64, 170, 0.28), transparent 52%),
+    linear-gradient(180deg, #12141a 0%, #1a1c22 100%);
+}
+
 .furnace-workspace.is-pagefill {
   position: fixed;
   inset: 0;
@@ -45,20 +52,24 @@
 
 .furnace-log-scroll {
   display: flex;
-  align-items: flex-start;
-  gap: 16px 14px;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
   min-height: min-content;
+  width: min(760px, 100%);
+  margin: 0 auto;
+  box-sizing: border-box;
 }
 
 .furnace-buddy {
-  position: sticky;
-  top: 8px;
-  flex: 0 0 104px;
-  width: 104px;
+  position: static;
+  flex: 0 0 auto;
+  width: 100%;
 }
 
 .furnace-thread {
-  flex: 1 1 0%;
+  flex: 1 1 auto;
+  width: 100%;
   min-width: 0;
   min-height: 0;
 }

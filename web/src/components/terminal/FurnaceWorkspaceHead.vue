@@ -191,9 +191,12 @@ defineEmits([
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 8px 12px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(255, 255, 255, 0.9);
+  padding: 12px 18px;
+  border-bottom: 0.5px solid var(--ecw-glass-edge);
+  background: var(--ecw-glass);
+  color: var(--ecw-text-1);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
 }
 
 .furnace-head-root.is-dark .furnace-head {
@@ -336,8 +339,9 @@ defineEmits([
 }
 
 .furnace-state {
-  font-size: 11px;
-  color: #6e6e73;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--ecw-text-2);
 }
 
 .furnace-head-root.is-dark .furnace-state {
@@ -345,14 +349,15 @@ defineEmits([
 }
 
 .furnace-btn {
-  border: 0;
-  border-radius: 9px;
-  padding: 7px 10px;
-  background: rgba(0, 0, 0, 0.06);
-  color: #1d1d1f;
+  border: 0.5px solid var(--ecw-glass-edge);
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: var(--ecw-control-bg);
+  color: var(--ecw-text-1);
   font-size: 12px;
   cursor: pointer;
   white-space: nowrap;
+  backdrop-filter: blur(12px);
 }
 
 .furnace-head-root.is-dark .furnace-btn {
@@ -380,13 +385,16 @@ defineEmits([
 .furnace-more-menu {
   position: absolute;
   right: 0;
-  top: calc(100% + 4px);
+  top: calc(100% + 6px);
   z-index: 5;
-  min-width: 132px;
-  padding: 4px;
-  border-radius: 10px;
-  background: var(--ecw-surface-solid);
-  box-shadow: 0 8px 24px rgba(20, 16, 28, 0.16);
+  min-width: 148px;
+  padding: 6px;
+  border-radius: 14px;
+  border: 0.5px solid var(--ecw-glass-edge-strong);
+  background: var(--ecw-glass-strong);
+  color: var(--ecw-text-1);
+  backdrop-filter: saturate(180%) blur(24px);
+  box-shadow: var(--ecw-shadow-md);
 }
 
 .furnace-head-root.is-dark .furnace-more-menu {

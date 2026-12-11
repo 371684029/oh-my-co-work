@@ -231,10 +231,13 @@ onUnmounted(() => {
 <style scoped>
 .furnace-workspace {
   margin: 0 8px 8px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 0.5px solid var(--ecw-glass-edge);
   border-radius: 18px;
-  background: #f4f6f9;
-  box-shadow: 0 18px 50px rgba(15, 18, 25, 0.12);
+  background:
+    radial-gradient(ellipse 70% 42% at 8% -8%, rgba(150, 186, 255, 0.55), transparent 58%),
+    radial-gradient(ellipse 48% 36% at 100% 0%, rgba(214, 186, 255, 0.32), transparent 52%),
+    linear-gradient(180deg, #d7e0ec 0%, #e8eef5 42%, #f4f6f8 100%);
+  box-shadow: var(--ecw-shadow-lg);
 }
 
 .furnace-workspace:fullscreen,
@@ -269,14 +272,14 @@ onUnmounted(() => {
 
 .furnace-log {
   scrollbar-gutter: stable;
-  scrollbar-width: auto;
-  scrollbar-color: rgba(60, 60, 67, 0.55) rgba(0, 0, 0, 0.06);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(60, 60, 67, 0.35) transparent;
   padding: 0;
 }
 
 .furnace-log-scroll {
-  padding: 16px 3% 12px;
-  width: 100%;
+  padding: 28px 0 8px;
+  width: min(760px, 100%);
   box-sizing: border-box;
 }
 
@@ -295,17 +298,19 @@ onUnmounted(() => {
 
 .furnace-jump-latest {
   position: absolute;
-  right: calc(3% + 12px);
-  bottom: 118px;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 128px;
   z-index: 3;
-  border: 0;
+  border: 0.5px solid var(--ecw-glass-edge-strong);
   border-radius: 999px;
-  padding: 6px 12px;
+  padding: 6px 14px;
   font-size: 12px;
   cursor: pointer;
-  background: rgba(29, 29, 31, 0.82);
-  color: #fff;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  background: var(--ecw-glass-strong);
+  color: var(--ecw-text-1);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--ecw-shadow-md);
 }
 
 .furnace-tui-jump {
@@ -316,9 +321,18 @@ onUnmounted(() => {
 
 .furnace-foot {
   justify-content: space-between;
-  color: #6e6e73;
+  gap: 16px;
+  width: min(760px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 0 4px 14px;
+  color: var(--ecw-text-3);
   font-size: 11px;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  letter-spacing: 0.01em;
+  border-top: 0;
+}
+
+.furnace-workspace.is-chat .furnace-cwd {
+  display: none;
 }
 
 .furnace-cwd {

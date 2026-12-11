@@ -83,13 +83,15 @@ defineEmits(['view-tui', 'reopen', 'close', 'send-chip'])
 
 <style scoped>
 .furnace-welcome {
-  max-width: min(52rem, 100%);
+  max-width: 100%;
   margin: 0;
   padding: 18px 20px 16px;
-  border-radius: 18px;
-  background: var(--ecw-surface-solid);
-  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.06);
-  color: #1d1d1f;
+  border-radius: 20px;
+  background: var(--ecw-glass-strong);
+  border: 0.5px solid var(--ecw-glass-edge);
+  box-shadow: var(--ecw-shadow);
+  backdrop-filter: blur(16px);
+  color: var(--ecw-text-1);
 }
 
 .furnace-welcome.is-fail {
@@ -115,7 +117,7 @@ defineEmits(['view-tui', 'reopen', 'close', 'send-chip'])
 .furnace-welcome li {
   font-size: 14px;
   line-height: 1.65;
-  color: #3a3a40;
+  color: var(--ecw-text-2);
 }
 
 .furnace-welcome p {
@@ -141,13 +143,13 @@ defineEmits(['view-tui', 'reopen', 'close', 'send-chip'])
 }
 
 .furnace-chip {
-  border: 0;
+  border: 0.5px solid var(--ecw-accent-mid);
   border-radius: 999px;
   padding: 6px 12px;
   font-size: 12px;
   cursor: pointer;
-  background: rgba(0, 122, 255, 0.1);
-  color: #007aff;
+  background: var(--ecw-accent-soft);
+  color: var(--ecw-accent);
 }
 
 .furnace-chip:disabled {

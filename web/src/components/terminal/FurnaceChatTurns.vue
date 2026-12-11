@@ -100,11 +100,16 @@ function meta(turn) {
   align-self: flex-end;
   border: none;
   background: transparent;
-  color: #007aff;
+  color: var(--ecw-accent);
   font-size: 11px;
   cursor: pointer;
   padding: 0 6px;
-  opacity: 0.85;
+  opacity: 0;
+}
+
+.furnace-turn:hover .furnace-turn-copy,
+.furnace-turn:focus-within .furnace-turn-copy {
+  opacity: 0.9;
 }
 
 .furnace-turn-copy:hover {
@@ -113,26 +118,32 @@ function meta(turn) {
 
 .furnace-turn-label {
   font-size: 11px;
-  font-weight: 650;
-  color: #6e6e73;
-  padding: 0 6px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ecw-text-3);
+  padding: 0 8px;
 }
 
 .furnace-bubble {
-  max-width: min(56rem, 88%);
+  max-width: min(40rem, 86%);
   margin: 0;
-  padding: 10px 14px;
-  border-radius: 14px;
-  background: var(--ecw-surface-solid);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-  font-size: 14px;
-  line-height: 1.55;
-  color: #1d1d1f;
+  padding: 12px 16px;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--ecw-glass-strong);
+  border: 0.5px solid var(--ecw-glass-edge);
+  box-shadow: var(--ecw-shadow);
+  backdrop-filter: blur(16px);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ecw-text-1);
 }
 
 .furnace-turn.is-user .furnace-bubble {
-  background: #007aff;
-  color: #fff;
+  border-radius: 18px 18px 6px 18px;
+  border-color: color-mix(in srgb, var(--ecw-accent) 28%, transparent);
+  background: color-mix(in srgb, var(--ecw-accent) 16%, var(--ecw-glass-strong));
+  color: var(--ecw-text-1);
+  box-shadow: var(--ecw-shadow);
 }
 
 .furnace-bubble.is-pending {
