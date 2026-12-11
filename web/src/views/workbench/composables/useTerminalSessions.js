@@ -265,14 +265,44 @@ function hideActiveTerminal() {
   activeTerminalId.value = null
 }
 
+function isLiveFurnaceAcp(terminal) {
+  return (
+    !!terminal &&
+    terminal.transport === 'acp' &&
+    isTerminalRunning(terminal.status) &&
+    isFurnaceTuiContext(terminal)
+  )
+}
+
+let ensuringFurnaceAcp = false
+const furnaceAcpEnsured = new Set()
+
 function revealFurnaceTui(terminalId) {
-  const target =
-    terminalSessions.value.find((t) => t.id === terminalId) ||
-    terminalSessions.value.find((t) => isTerminalRunning(t.status)) ||
-    terminalSessions.value[terminalSessions.value.length - 1]
-  if (!target || !isFurnaceTuiContext(target)) return
-  if (activeTerminalId.value === target.id) return
-  openTerminal(target.id)
+  const named = terminalId
+    ? terminalSessions.value.find((t) => t.id === terminalId)
+    : null
+  const target = isLiveFurnaceAcp(named)
+    ? named
+    : terminalSessions.value.find((t) => isLiveFurnaceAcp(t))
+  if (target) {
+    if (activeTerminalId.value !== target.id) openTerminal(target.id)
+    return
+  }
+  if (!terminalSessions.value.some((t) => isFurnaceTuiContext(t))) return
+  void ensureLiveGrokAcp()
+}
+
+async function ensureLiveGrokAcp() {
+  if (!activeId.value || ensuringFurnaceAcp || furnaceAcpEnsured.has(activeId.value)) return
+  if (terminalSessions.value.some((t) => isLiveFurnaceAcp(t))) return
+  ensuringFurnaceAcp = true
+  furnaceAcpEnsured.add(activeId.value)
+  try {
+    const opened = await reopenFurnaceProcess({ skipConfirm: true, quiet: true, agent: 'grok' })
+    if (!opened) furnaceAcpEnsured.delete(activeId.value)
+  } finally {
+    ensuringFurnaceAcp = false
+  }
 }
 
 async function sendTerminalInput(data) {
@@ -375,7 +405,10 @@ async function reopenFurnaceProcess({ skipConfirm = false, quiet = false, agent 
     }
     const tid = r?.terminalId
     if (tid) revealFurnaceTui(tid)
-    if (quiet) return !!r?.ok
+    if (quiet) {
+      if (!r?.ok && r?.summary) ElMessage.warning(r.summary)
+      return !!r?.ok
+    }
     if (r?.ok) {
       const archivedNote = r?.archived?.name ? '，旧对话已写入文档中心' : ''
       ElMessage.success(

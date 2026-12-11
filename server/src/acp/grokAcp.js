@@ -8,6 +8,17 @@ import { attachJsonRpc } from './jsonRpcStdio.js'
 export const ACP_PROTOCOL_VERSION = 1
 const IMAGE_MIME = new Set(['image/png', 'image/jpeg', 'image/gif', 'image/webp'])
 
+export function pickGrokAuthMethod(methods) {
+  const list = Array.isArray(methods) ? methods : []
+  return (
+    list.find((item) => item?.id === 'cached_token') ||
+    list.find((item) => item?.id === 'xai.api_key') ||
+    list.find((item) => /api_key|token/i.test(String(item?.id || ''))) ||
+    list[0] ||
+    null
+  )
+}
+
 export function grokAcpArgv(command = 'grok') {
   const tokens = String(command || 'grok')
     .trim()
@@ -93,9 +104,7 @@ export async function openGrokAcp({
       throw new Error(`不支持的 ACP 协议版本 ${init?.protocolVersion}`)
     }
     const methods = Array.isArray(init?.authMethods) ? init.authMethods : []
-    const method =
-      methods.find((item) => item.id === 'cached_token') ||
-      methods.find((item) => item.id === 'xai.api_key')
+    const method = pickGrokAuthMethod(methods)
     if (method?.id) {
       await rpc.request('authenticate', { methodId: method.id })
     }

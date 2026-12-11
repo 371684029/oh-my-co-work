@@ -4,7 +4,7 @@ import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 import { spawn } from 'node:child_process'
-import { grokAcpArgv, openGrokAcp } from '../src/acp/grokAcp.js'
+import { grokAcpArgv, openGrokAcp, pickGrokAuthMethod } from '../src/acp/grokAcp.js'
 
 const FAKE = `
 const readline = require('node:readline')
@@ -50,6 +50,16 @@ rl.on('line', (line) => {
   }
 })
 `
+
+test('auth prefers the token grok already stored, then an api key', () => {
+  const method = pickGrokAuthMethod([
+    { id: 'custom.api_key' },
+    { id: 'xai.api_key' },
+    { id: 'cached_token' },
+  ])
+  assert.equal(method.id, 'cached_token')
+  assert.equal(pickGrokAuthMethod([{ id: 'openai.api_key' }]).id, 'openai.api_key')
+})
 
 test('grok argv is agent stdio without model flags', () => {
   const argv = grokAcpArgv('grok')

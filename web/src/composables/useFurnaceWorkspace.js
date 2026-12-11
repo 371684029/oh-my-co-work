@@ -139,16 +139,17 @@ export function useFurnaceWorkspace(props, emit, refs) {
       (!!draft.value.trim() || pendingFiles.value.length > 0),
   )
 
-  const cliBanner = computed(() =>
-    inferFurnaceCliBanner(
+  const cliBanner = computed(() => {
+    if (props.terminal?.transport !== 'acp') return null
+    return inferFurnaceCliBanner(
       transcriptReplay.value || props.terminal.previewReplay || props.terminal.replay || '',
       {
         status: props.terminal.status,
         exitCode: props.terminal.exitCode,
         lastError: props.terminal.lastError || props.terminal.error?.message,
       },
-    ),
-  )
+    )
+  })
 
   /** 干活面换表情：交互中用工作态，等人/结束用等待态，其余闲置 */
   const buddyMood = computed(() =>
@@ -247,6 +248,7 @@ export function useFurnaceWorkspace(props, emit, refs) {
   }
 
   function syncAssistantFromTranscript() {
+    if (props.terminal?.transport !== 'acp') return
     const text = parsedTranscript.value
     if (!furnaceGuiReadable(text)) return
     const last = chatTurns.value[chatTurns.value.length - 1]

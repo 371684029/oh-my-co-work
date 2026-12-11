@@ -22,7 +22,7 @@ export function inferFurnaceCliBanner(replay, { status, exitCode, lastError } = 
     return { kind: 'network', title: '网络异常', hint: '检查本机网络与代理设置' }
   }
   if (/sign in|log in|login|authentication required|api key|unauthorized|401/.test(tail)) {
-    return { kind: 'auth', title: '等待登录', hint: '在 TUI 中完成登录或配置 API Key' }
+    return { kind: 'auth', title: '等待登录', hint: '把 URL 和密钥写进本机 ~/.grok/config.toml 后重新打开熔炉' }
   }
   if (
     /\(y\/n\)|approve|approval|waiting for you|press enter to continue|confirm\?|需要确认/.test(
