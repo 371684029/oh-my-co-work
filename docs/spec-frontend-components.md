@@ -56,7 +56,7 @@ app.use(ElementPlusX)
 | 终端消息 | `TerminalSessionCard` | 深灰玻璃终端卡；有限输出预览、运行态、进入终端与停止 |
 | 终端工作区 | `TerminalWorkspace` + `TerminalView` | 中栏占满；`xterm.js` 延迟加载，保留右侧流程轨；返回对话不停止进程 |
 | 中栏输入 | `XSender` | **`ref` 取文** + `@submit`；`@paste-file` 粘贴上传；`submit-type="enter"`；工具栏 `/` `@` `#` · 附件 · **复制**；Enter/闸门说明收成圆形 **i**（贴闸门按钮左侧；同意/拒绝时只留闸门详情 i），悬停/点按看全文 |
-| 附件 | 自研 chip + 气泡 file-card | 先 `POST /sessions/:id/files`，再随消息 `attachments[]` |
+| 附件 | `ChatAttachment` | 先 `POST /sessions/:id/files`，再随消息 `attachments[]`。图片缩略图点击用本机令牌拉取后预览；其它文件同样带令牌打开。输入区待发送与气泡里已发送共用这一张卡片 |
 | Composer 面板 | 自研 slash / at / hash | `/` 指令；`@` 成员/节点；`#` → `#群聊`/`#文件夹`/`#1`…/`#出n` |
 | 未选会话 | 自研欢迎主视觉 | 居中：工具 Logo、一行口号（含终端守护者 / 熔炉连接一切）、一句说明、开聊按钮 |
 | 运行时闸门 | 说明卡 + 操作下沉 | 卡内只留说明；**通过/取消/提交…** 在输入区工具栏右侧大按钮 |

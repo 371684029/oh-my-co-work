@@ -113,6 +113,7 @@ import { ref, computed, nextTick } from 'vue'
 import ElMessage from 'element-plus/es/components/message/index.mjs'
 import { api } from '../api'
 import { t } from '../i18n/index.js'
+import { formatSize } from '../utils/fileMeta.js'
 
 const props = defineProps({
   modelValue: { type: String, default: '' },
@@ -146,12 +147,6 @@ const canConfirm = computed(() => {
 
 function onInput(v) {
   emit('update:modelValue', v ?? '')
-}
-
-function formatSize(n) {
-  if (n < 1024) return `${n} B`
-  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`
-  return `${(n / 1024 / 1024).toFixed(1)} MB`
 }
 
 async function open() {

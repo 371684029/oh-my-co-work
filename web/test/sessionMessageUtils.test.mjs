@@ -4,6 +4,7 @@ import {
   messageText,
   formatSize,
   fileIcon,
+  isImageAttachment,
   adapterChoices,
 } from '../src/views/workbench/composables/sessionMessageUtils.js'
 
@@ -18,6 +19,14 @@ test('formatSize units', () => {
 
 test('fileIcon by extension', () => {
   assert.equal(fileIcon({ name: 'a.pdf' }), '📄')
+  assert.equal(fileIcon({ name: 'button@2x.png' }), '🖼')
+})
+
+test('isImageAttachment accepts mime or extension', () => {
+  assert.equal(isImageAttachment({ name: 'a.png', mime: 'application/octet-stream' }), true)
+  assert.equal(isImageAttachment({ name: 'shot', mime: 'image/webp' }), true)
+  assert.equal(isImageAttachment({ name: 'notes.md', mime: 'text/markdown' }), false)
+  assert.equal(isImageAttachment(null), false)
 })
 
 test('adapterChoices filters empty', () => {

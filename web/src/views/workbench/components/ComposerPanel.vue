@@ -162,22 +162,13 @@
               role="list"
               :aria-label="t('a11y.attachList')"
             >
-              <div v-for="(f, i) in pendingFiles" :key="f.id || i" class="attach-chip" role="listitem">
-                <span class="attach-chip-icon">{{ fileIcon(f) }}</span>
-                <span class="attach-chip-body">
-                  <span class="attach-chip-name" :title="f.name">{{ f.name }}</span>
-                  <span class="attach-chip-size">{{ formatSize(f.size) }}</span>
-                </span>
-                <button
-                  type="button"
-                  class="attach-chip-x"
-                  :title="composerRemovePendingTitle()"
-                  :aria-label="t('a11y.attachRemove').replace('{name}', f.name || '')"
-                  @click="removePending(i)"
-                >
-                  ×
-                </button>
-              </div>
+              <ChatAttachment
+                v-for="(f, i) in pendingFiles"
+                :key="f.id || i"
+                :file="f"
+                removable
+                @remove="removePending(i)"
+              />
             </div>
             <div class="composer-toolbar">
               <el-button
@@ -355,6 +346,7 @@
 import { ref, computed } from 'vue'
 import ElMessage from 'element-plus/es/components/message/index.mjs'
 import { api } from '../../../api'
+import ChatAttachment from '../../../components/ChatAttachment.vue'
 import { useLocalUploads } from '../../../composables/localUploads'
 import { useComposerStore } from '../../../stores/composer.js'
 import { t } from '../../../i18n/index.js'
@@ -370,7 +362,6 @@ import {
   composerHashPanelTitle,
   composerCopyInputTitle,
   composerPanelCloseLabel,
-  composerRemovePendingTitle,
   composerSlashTriggerTitle,
   composerUploadFileTitle,
   composerSlashEmptyHint,
@@ -414,8 +405,6 @@ import {
   composerToolbarHint,
   composerPlaceholder,
   composerFooterHint,
-  fileIcon,
-  formatSize,
   onComposerKeydown,
   goShortcuts,
   closeComposerPanel,
@@ -700,68 +689,12 @@ button.composer-hint-i {
   font: inherit;
 }
 
-/* 附件区（参考 Plus-X 发送区附件卡片） */
 .attach-list {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin: 0 0 10px;
   padding: 2px 0 4px;
-}
-
-.attach-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  max-width: 220px;
-  padding: 8px 10px;
-  border-radius: 12px;
-  background: linear-gradient(180deg, #f7f9fc 0%, #eef3fb 100%);
-  border: 1px solid rgba(64, 158, 255, 0.14);
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-}
-
-.attach-chip-icon {
-  font-size: 16px;
-  line-height: 1;
-}
-
-.attach-chip-body {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.attach-chip-name {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ecw-text-1, #0b0c0f);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 140px;
-}
-
-.attach-chip-size {
-  font-size: 11px;
-  color: var(--ecw-text-3, #8b8f9a);
-}
-
-.attach-chip-x {
-  border: none;
-  background: transparent;
-  color: var(--ecw-text-3, #8b8f9a);
-  font-size: 16px;
-  line-height: 1;
-  cursor: pointer;
-  padding: 0 2px;
-  border-radius: 4px;
-}
-
-.attach-chip-x:hover {
-  color: var(--el-color-danger, #f56c6c);
-  background: rgba(245, 108, 108, 0.08);
 }
 
 /* 快捷指令面板 */

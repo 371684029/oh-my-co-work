@@ -2,6 +2,7 @@ import { ref, computed, watch } from 'vue'
 import ElMessage from 'element-plus/es/components/message/index.mjs'
 import ElMessageBox from 'element-plus/es/components/message-box/index.mjs'
 import { api } from '../../../api'
+import { formatSize } from '../../../utils/fileMeta.js'
 import { createDocsMarkdown } from '../../docs/markdownRenderer'
 import { sanitizeDocsHtml } from '../../docs/docsSanitize.js'
 import { getCachedDocHtml, setCachedDocHtml } from '../../../composables/docsRenderCache.js'
@@ -327,13 +328,6 @@ function relativeTime(v) {
   const days = Math.floor(hours / 24)
   if (days < 7) return `${days} 天前`
   return `${Math.floor(days / 7)} 周前`
-}
-
-function formatSize(n) {
-  const b = Number(n) || 0
-  if (b < 1024) return `${b} B`
-  if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`
-  return `${(b / 1024 / 1024).toFixed(1)} MB`
 }
 
 function formatTime(v) {

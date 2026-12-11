@@ -197,6 +197,7 @@ import { ref, onMounted } from 'vue'
 import ElMessage from 'element-plus/es/components/message/index.mjs'
 import ElMessageBox from 'element-plus/es/components/message-box/index.mjs'
 import { api } from '../../api'
+import { formatSize } from '../../utils/fileMeta.js'
 import AppLogo from '../../components/AppLogo.vue'
 import { useDesktopBridge } from '../../composables/useDesktopBridge.js'
 import {
@@ -365,13 +366,6 @@ async function doRestore() {
   } finally {
     restoreRunning.value = false
   }
-}
-
-function formatSize(n) {
-  const b = Number(n) || 0
-  if (b < 1024) return `${b} B`
-  if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`
-  return `${(b / 1024 / 1024).toFixed(1)} MB`
 }
 
 onMounted(async () => {

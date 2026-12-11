@@ -89,6 +89,8 @@ export const strings = {
     timelineFilter: 'Filter timeline events',
     timelineReplayDialog: 'Terminal replay',
     attachList: 'Pending attachments',
+    attachPreview: 'Preview image {name}',
+    attachOpen: 'Open attachment {name}',
     attachRemove: 'Remove attachment {name}',
   },
   commandPalette: {
@@ -526,6 +528,7 @@ export const strings = {
       uploadNeedSession: 'Select a session first',
       uploadNoSession: 'Select a session before adding files',
       uploadAdded: 'Added {count} file(s)',
+      attachOpenFail: 'Could not open the attachment',
       panelClose: 'Close',
       slashSettings: 'Settings',
       slashEmpty: 'No matching commands · add them in Settings',
